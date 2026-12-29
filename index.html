@@ -1,0 +1,410 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>RGN Graphics | RGN Laboratory</title>
+    <meta name="theme-color" content="#080808" />
+    <link rel="icon" href="logo.png" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;900&family=Chakra+Petch:wght@400;600&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      * {
+        box-sizing: border-box;
+        margin: 0;
+      }
+      html {
+        scroll-behavior: smooth;
+      }
+      body {
+        background: #080808;
+        color: #f4f4f4;
+        font:
+          17px/1.6 "Chakra Petch",
+          sans-serif;
+        overflow-x: hidden;
+      }
+      h1,
+      h2,
+      h3,
+      .brand {
+        font-family: Orbitron, sans-serif;
+        line-height: 1.15;
+      }
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+      p {
+        color: #a8a8a8;
+      }
+      :focus-visible {
+        outline: 2px solid #fff;
+        outline-offset: 3px;
+      }
+      #bg {
+        position: fixed;
+        inset: 0;
+        z-index: -1;
+      }
+      nav {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 14px 5vw;
+        position: sticky;
+        top: 0;
+        background: #080808dd;
+        border-bottom: 1px solid #ffffff26;
+        z-index: 2;
+      }
+      .brand {
+        display: flex;
+        gap: 10px;
+        align-items: center;
+      }
+      .brand img {
+        width: 44px;
+        height: 44px;
+        object-fit: contain;
+      }
+      header {
+        min-height: 90vh;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        padding: 50px 5vw;
+        perspective: 900px;
+      }
+      header img {
+        width: min(420px, 80vw);
+        aspect-ratio: 1;
+        object-fit: contain;
+        filter: drop-shadow(0 0 30px #fff6);
+        transition: transform 0.15s;
+      }
+      h1 {
+        font-size: clamp(1.9rem, 6.5vw, 4.6rem);
+        text-shadow:
+          4px 4px 0 #fff3,
+          8px 8px 0 #fff1;
+        margin: 28px 0 12px;
+      }
+      .btn {
+        font:
+          500 0.85rem Orbitron,
+          sans-serif;
+        border: 1px solid #888;
+        padding: 12px 20px;
+        margin-top: 20px;
+        display: inline-block;
+        transition: 0.25s;
+        clip-path: polygon(
+          10px 0,
+          100% 0,
+          100% calc(100% - 10px),
+          calc(100% - 10px) 100%,
+          0 100%,
+          0 10px
+        );
+      }
+      .btn:hover {
+        background: #fff;
+        color: #000;
+      }
+      section {
+        max-width: 1150px;
+        margin: auto;
+        padding: 80px 5vw;
+      }
+      h2 {
+        font-size: clamp(1.5rem, 4vw, 2.4rem);
+        margin-bottom: 22px;
+      }
+      #gl {
+        display: block;
+        width: 100%;
+        height: 440px;
+        margin-top: 20px;
+        border: 1px solid #ffffff55;
+        background: #000;
+        touch-action: pan-y;
+      }
+      label {
+        display: block;
+        margin-top: 16px;
+      }
+      input {
+        width: 100%;
+        accent-color: #fff;
+      }
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(245px, 1fr));
+        gap: 18px;
+        perspective: 1000px;
+      }
+      .card {
+        border: 1px solid #ffffff30;
+        background: linear-gradient(145deg, #1a1a1a, #080808);
+        padding: 28px;
+        box-shadow: 6px 6px 0 #ffffff14;
+        transition: 0.3s;
+      }
+      .card:hover {
+        transform: rotateX(6deg) rotateY(-8deg) translateY(-6px);
+        border-color: #fff;
+        box-shadow: 14px 14px 0 #ffffff30;
+      }
+      h3 {
+        font-size: 1rem;
+        margin-bottom: 10px;
+      }
+      footer {
+        border-top: 1px solid #ffffff26;
+        padding: 36px 5vw;
+        color: #999;
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        gap: 20px;
+      }
+      @media (prefers-reduced-motion: reduce) {
+        * {
+          transition: none !important;
+          scroll-behavior: auto !important;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <canvas id="bg" aria-hidden="true"></canvas>
+    <nav>
+      <a class="brand" href="#top"><img src="logo.png" alt="" />RGN Graphics</a
+      ><a href="https://rgnlabs.in">RGN Laboratory</a>
+    </nav>
+    <header id="top">
+      <img id="logo" src="logo.png" alt="RGN Graphics emblem" />
+      <h1>RGN Graphics</h1>
+      <p>Graphics programming and interactive visual computing.</p>
+      <a class="btn" href="#lab">See the live shader</a>
+    </header>
+    <section id="lab">
+      <h2>Live shader</h2>
+      <p id="note">
+        A ray-marched scene drawn by your GPU in real time. Move across it to
+        orbit the camera.
+      </p>
+      <canvas
+        id="gl"
+        role="img"
+        aria-label="Shaded sphere and ring above a checkered floor"
+      ></canvas>
+      <label
+        >Shape blending<input
+          type="range"
+          id="blend"
+          min="1"
+          max="100"
+          value="35"
+      /></label>
+    </section>
+    <section>
+      <h2>Areas of work</h2>
+      <div class="grid">
+        <article class="card">
+          <h3>OpenGL, Vulkan and DirectX</h3>
+          <p>Programming the graphics pipeline through its main APIs.</p>
+        </article>
+        <article class="card">
+          <h3>Real-time rendering</h3>
+          <p>Lighting, materials and effects within a frame budget.</p>
+        </article>
+        <article class="card">
+          <h3>Ray tracing and path tracing</h3>
+          <p>Simulating how light travels, reflects and scatters.</p>
+        </article>
+        <article class="card">
+          <h3>3D modelling and visualization</h3>
+          <p>Building and presenting geometry, scenes and data.</p>
+        </article>
+        <article class="card">
+          <h3>Animation systems and physics engines</h3>
+          <p>Motion, collisions and believable behaviour.</p>
+        </article>
+        <article class="card">
+          <h3>Virtual and augmented reality</h3>
+          <p>Immersive spaces and graphics layered over the real world.</p>
+        </article>
+        <article class="card">
+          <h3>Scientific visualization</h3>
+          <p>Making simulations and measurements easier to understand.</p>
+        </article>
+        <article class="card">
+          <h3>GPU computing and shaders</h3>
+          <p>Using massively parallel hardware for graphics and computation.</p>
+        </article>
+      </div>
+    </section>
+    <footer>
+      <span>© 2026 RGN Laboratory. All rights reserved.</span
+      ><a href="https://github.com/RGN-Laboratory">GitHub</a>
+    </footer>
+    <script>
+      const $ = (s) => document.querySelector(s),
+        still = matchMedia("(prefers-reduced-motion:reduce)").matches;
+      const view = $("#gl"),
+        gl = view.getContext("webgl"),
+        cv = $("#bg"),
+        c = cv.getContext("2d");
+      let W,
+        H,
+        U = {},
+        mx = 0,
+        my = 0,
+        cam = 0.5;
+      function setup() {
+        if (!gl) return false;
+        const p = gl.createProgram();
+        for (const [type, src] of [
+          [
+            gl.VERTEX_SHADER,
+            "attribute vec2 p;void main(){gl_Position=vec4(p,0,1);}",
+          ],
+          [
+            gl.FRAGMENT_SHADER,
+            `precision mediump float;
+uniform vec2 res;uniform float t,cam,k;
+float map(vec3 p){
+ float s=length(p-vec3(0,sin(t)*.45,0))-.8;
+ float a=t*.6;vec3 q=p;q.yz=mat2(cos(a),sin(a),-sin(a),cos(a))*q.yz;
+ float r=length(vec2(length(q.xz)-1.35,q.y))-.18;
+ float h=clamp(.5+.5*(r-s)/k,0.,1.);
+ return min(mix(r,s,h)-k*h*(1.-h),p.y+1.7);}
+void main(){
+ vec2 uv=(2.*gl_FragCoord.xy-res)/res.y;
+ vec3 ro=vec3(4.5*sin(cam),1.2,4.5*cos(cam)),f=normalize(-ro),s=normalize(cross(f,vec3(0,1,0))),u=cross(s,f);
+ vec3 rd=normalize(f*1.8+uv.x*s+uv.y*u),col=vec3(.02);float d=0.;
+ for(int i=0;i<80;i++){vec3 p=ro+rd*d;float h=map(p);
+  if(h<.002){vec2 e=vec2(.002,0);
+   vec3 n=normalize(vec3(map(p+e.xyy)-map(p-e.xyy),map(p+e.yxy)-map(p-e.yxy),map(p+e.yyx)-map(p-e.yyx))),l=normalize(vec3(.6,.8,.4));
+   float dif=max(dot(n,l),0.),spec=pow(max(dot(reflect(rd,n),l),0.),32.),rim=pow(1.-max(dot(n,-rd),0.),3.);
+   float base=p.y<-1.69?.12+.35*mod(floor(p.x)+floor(p.z),2.):.75;
+   col=vec3(base*(.15+.85*dif)+spec*.8+rim*.4)*exp(-.012*d*d);break;}
+  d+=h;if(d>14.)break;}
+ gl_FragColor=vec4(col,1);}`,
+          ],
+        ]) {
+          const sh = gl.createShader(type);
+          gl.shaderSource(sh, src);
+          gl.compileShader(sh);
+          gl.attachShader(p, sh);
+        }
+        gl.linkProgram(p);
+        if (!gl.getProgramParameter(p, gl.LINK_STATUS)) return false;
+        gl.useProgram(p);
+        gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
+        gl.bufferData(
+          gl.ARRAY_BUFFER,
+          new Float32Array([-1, -1, 3, -1, -1, 3]),
+          gl.STATIC_DRAW,
+        );
+        gl.enableVertexAttribArray(0);
+        gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0);
+        for (const n of ["res", "t", "cam", "k"])
+          U[n] = gl.getUniformLocation(p, n);
+        return true;
+      }
+      const ok = setup();
+      if (!ok) {
+        view.hidden = true;
+        $("#note").textContent =
+          "The live shader needs WebGL, which is not available in this browser.";
+      }
+      view.onpointermove = (e) => {
+        const b = view.getBoundingClientRect();
+        cam = ((e.clientX - b.left) / b.width - 0.5) * 5;
+        if (still) frame(0);
+      };
+      $("#blend").oninput = () => {
+        if (still) frame(0);
+      };
+      const S = Array.from({ length: 18 }, () => ({
+        x: Math.random(),
+        y: Math.random(),
+        z: 0.3 + Math.random(),
+      }));
+      const V = [];
+      for (let i = 0; i < 8; i++)
+        V.push([i & 1 ? 1 : -1, i & 2 ? 1 : -1, i & 4 ? 1 : -1]);
+      function frame(t) {
+        const b = view.getBoundingClientRect();
+        if (ok && b.bottom > 0 && b.top < innerHeight) {
+          const w = (view.clientWidth * 0.75) | 0,
+            h = (view.clientHeight * 0.75) | 0;
+          if (view.width !== w || view.height !== h) {
+            view.width = w;
+            view.height = h;
+          }
+          gl.viewport(0, 0, w, h);
+          gl.uniform2f(U.res, w, h);
+          gl.uniform1f(U.t, t / 1000);
+          gl.uniform1f(U.cam, cam);
+          gl.uniform1f(U.k, $("#blend").value / 100);
+          gl.drawArrays(gl.TRIANGLES, 0, 3);
+        }
+        c.clearRect(0, 0, W, H);
+        for (const [i, q] of S.entries()) {
+          const a = (t / 4000) * q.z + i + mx,
+            e = t / 5500 + i + my,
+            x = q.x * W + mx * q.z * 50,
+            y =
+              ((((q.y * H - scrollY * q.z * 0.3) % (H + 160)) + H + 160) %
+                (H + 160)) -
+              80;
+          const P = V.map(([X, Y, Z]) => {
+            const x1 = X * Math.cos(a) - Z * Math.sin(a),
+              z1 = X * Math.sin(a) + Z * Math.cos(a),
+              y1 = Y * Math.cos(e) - z1 * Math.sin(e),
+              z2 = Y * Math.sin(e) + z1 * Math.cos(e),
+              s = (q.z * 28 * 4) / (4 + z2);
+            return [x + x1 * s, y + y1 * s];
+          });
+          c.strokeStyle = `rgba(255,255,255,${q.z * 0.13})`;
+          c.beginPath();
+          V.forEach((_, j) =>
+            [1, 2, 4].forEach((bit) => {
+              if (!(j & bit)) {
+                c.moveTo(...P[j]);
+                c.lineTo(...P[j | bit]);
+              }
+            }),
+          );
+          c.stroke();
+        }
+        if (!still) requestAnimationFrame(frame);
+      }
+      function size() {
+        W = cv.width = innerWidth;
+        H = cv.height = innerHeight;
+        if (still) frame(0);
+      }
+      addEventListener("resize", size);
+      size();
+      if (still) addEventListener("scroll", () => frame(0), { passive: true });
+      else {
+        requestAnimationFrame(frame);
+        addEventListener("pointermove", (e) => {
+          mx = e.clientX / W - 0.5;
+          my = e.clientY / H - 0.5;
+          $("#logo").style.transform =
+            `rotateY(${mx * 30}deg) rotateX(${-my * 30}deg)`;
+        });
+      }
+    </script>
+  </body>
+</html>
