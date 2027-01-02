@@ -1,16 +1,10 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 <url><loc>https://graphics.rgnlabs.in/</loc></url>
-<url><loc>https://graphics.rgnlabs.in/learn/opengl/</loc></url>
-<url><loc>https://graphics.rgnlabs.in/learn/opengl/window.html</loc></url>
-<url><loc>https://graphics.rgnlabs.in/learn/opengl/triangle.html</loc></url>
-<url><loc>https://graphics.rgnlabs.in/learn/shaders/</loc></url>
-<url><loc>https://graphics.rgnlabs.in/learn/shaders/fragment.html</loc></url>
-<url><loc>https://graphics.rgnlabs.in/learn/shaders/uniforms.html</loc></url>
 <url><loc>https://graphics.rgnlabs.in/learn/</loc></url>
+<url><loc>https://graphics.rgnlabs.in/learn/ultimate-opengl/</loc></url>
+<url><loc>https://graphics.rgnlabs.in/learn/ultimate-opengl/chapter1.html</loc></url>
 <url><loc>https://graphics.rgnlabs.in/products/</loc></url>
 <url><loc>https://graphics.rgnlabs.in/research/</loc></url>
 <url><loc>https://graphics.rgnlabs.in/about/</loc></url>
-<url><loc>https://graphics.rgnlabs.in/learn/ultimate-opengl/</loc></url>
-<url><loc>https://graphics.rgnlabs.in/learn/ultimate-opengl/chapter1.html</loc></url>
 </urlset>

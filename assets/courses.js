@@ -8,9 +8,5 @@ const SITE = {
 // Each lesson is ["file-name-without-.html", "Title"]. Order here = order on the site.
 const COURSES = [
   {id:"ultimate-opengl", title:"Ultimate OpenGL", level:"Beginner", summary:"From graphics basics to your first OpenGL program.",
-   lessons:[["chapter1","Chapter 1: Introduction to OpenGL"]]},
-  {id:"opengl", title:"OpenGL basics", level:"Beginner", summary:"From an empty window to your first triangle.",
-   lessons:[["window","Opening a window"],["triangle","Your first triangle"]]},
-  {id:"shaders", title:"Shader programming", level:"Beginner", summary:"Write small programs that run on the GPU.",
-   lessons:[["fragment","Fragment shaders"],["uniforms","Uniforms and animation"]]}
+   lessons:[["chapter1","Chapter 1: Introduction to OpenGL"]]}
 ];

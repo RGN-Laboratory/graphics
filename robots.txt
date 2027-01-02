@@ -1,4 +1,6 @@
 User-agent: *
 Allow: /
+Disallow: /learn/opengl/
+Disallow: /learn/shaders/
 
 Sitemap: https://graphics.rgnlabs.in/sitemap.xml
