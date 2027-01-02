@@ -1,6 +1,7 @@
 <!doctype html>
 <html lang="en" data-root="../../" data-page="learn" data-course="ultimate-opengl" data-lesson="chapter1">
 <head>
+<script>try{document.documentElement.dataset.theme=localStorage.theme||(matchMedia('(prefers-color-scheme:light)').matches?'light':'dark')}catch(e){}</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Introduction to OpenGL | RGN Graphics</title>
@@ -2048,8 +2049,8 @@ glDrawArrays(GL_TRIANGLES, 0, 6)</code></pre></div></div>
 <p><strong>5. Vertex color interpolation simulator</strong></p>
 <p>Change the three vertex colors and see how fragment colors are produced.</p>
 <h2>1.10 Chapter 1 - Practical projects</h2>
-<p>Now let's turn the theory into actual applications.</p>
-<p>These are projects worth building and including in your portfolio.</p>
+<p>Try each project live, right here.</p>
+<p>They are also good projects to rebuild in C++ for your portfolio.</p>
 <h3>Project 1: OpenGL Rendering Pipeline Visualizer</h3>
 <p><strong>Objective:</strong> Build an application that visually demonstrates how a triangle travels through the rendering pipeline.</p>
 <p>Features:</p>
@@ -2063,6 +2064,7 @@ glDrawArrays(GL_TRIANGLES, 0, 6)</code></pre></div></div>
 <li>Display the final framebuffer.</li>
 </ul>
 <p><strong>Advanced feature:</strong> Allow the user to disable individual optional stages and observe the differences.</p>
+<div id="p1"></div>
 <h3>Project 2: Interactive 3D Geometry Laboratory</h3>
 <p><strong>Objective:</strong> Build an application where users can create and manipulate basic geometric objects.</p>
 <p>Features:</p>
@@ -2076,6 +2078,7 @@ glDrawArrays(GL_TRIANGLES, 0, 6)</code></pre></div></div>
 <li>Display vertex and triangle counts.</li>
 </ul>
 <p><strong>Advanced feature:</strong> Display the object's vertex coordinates and update them interactively.</p>
+<div id="p2"></div>
 <h3>Project 3: GPU Rasterization and Color Explorer</h3>
 <p><strong>Objective:</strong> Demonstrate how geometric shapes become colored pixels.</p>
 <p>Features:</p>
@@ -2088,6 +2091,7 @@ glDrawArrays(GL_TRIANGLES, 0, 6)</code></pre></div></div>
 <li>Compare smooth color interpolation with flat colors.</li>
 </ul>
 <p><strong>Advanced feature:</strong> Implement a simplified CPU-side triangle rasterizer and compare its output with GPU rendering.</p>
+<div id="p3"></div>
 <hr />
 <h2>Chapter 1 - What you should remember</h2>
 <div class="tw"><table>
@@ -2171,5 +2175,6 @@ glDrawArrays(GL_TRIANGLES, 0, 6)</code></pre></div></div>
 <script src="sims.js"></script>
 <script src="tabs.js"></script>
 <script src="images.js"></script>
+<script src="projects.js"></script>
 </body>
 </html>

@@ -18,3 +18,28 @@ dialog{width:min(560px,92vw);background:#0d0d0d;color:#eee;border:1px solid #fff
 @media(max-width:900px){.tut{display:block}.tut aside{position:static;border:0;border-bottom:1px solid #fff2}.toc{display:none}.kn .menu{display:block}.kn .links{display:none;width:100%;flex-direction:column;align-items:flex-start}.kn .links.open{display:flex}}
 .kp footer{border-top:1px solid #fff3;padding:30px 4vw;display:flex;flex-wrap:wrap;gap:18px;color:#999;font-size:15px}
 .tut main,.tut aside{min-width:0}
+/* Theme and accents: the three vertex colours of the first triangle */
+:root{--rgb:linear-gradient(90deg,#ff3c5a,#32e678,#3c82ff)}
+nav.kn::after{content:"";position:absolute;left:0;right:0;bottom:-2px;height:2px;background:var(--rgb)}
+.read,.bar i{background:var(--rgb)!important}
+.kp h1{font-size:clamp(1.8rem,4.5vw,3rem)}.kp h1::after{content:"";display:block;width:120px;height:5px;margin-top:12px;background:var(--rgb)}
+.kp h2{margin-top:2.4em;padding-top:.8em;border-top:1px solid #8884}
+.tile{border-top:3px solid;border-image:var(--rgb) 1}
+.theme{padding:5px 10px}
+.proj{border:2px solid transparent!important;background:linear-gradient(#0d0f17,#0d0f17) padding-box,var(--rgb) border-box;color:#eee}
+.proj .views{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}.proj canvas{background:#05060a;max-width:100%;height:auto}
+.proj .views canvas+canvas,.proj .views canvas:first-child:not(:only-child){width:calc(50% - 6px);min-width:220px;image-rendering:pixelated;border:1px solid #fff3}
+.proj .views canvas:only-child{width:100%}.proj pre.out{max-height:130px;white-space:pre-wrap;margin:10px 0 0}.proj input[type=number]{width:70px}
+:root[data-theme=light]{color-scheme:light}
+[data-theme=light] body{background-color:#f5f6fa;color:#12131a}
+[data-theme=light] nav{background:#fffffff2!important;border-color:#0002}
+[data-theme=light] body p,[data-theme=light] body small,[data-theme=light] .kn .links a,[data-theme=light] .tut aside a,[data-theme=light] .toc a,[data-theme=light] footer{color:#454857}
+[data-theme=light] .kn [aria-current]{color:#000!important;border-color:#000!important}
+[data-theme=light] .tile,[data-theme=light] .card,[data-theme=light] dialog{background:#fff;color:#12131a;box-shadow:6px 6px 0 #0001}
+[data-theme=light] button:not(:hover),[data-theme=light] .go:not(:hover),[data-theme=light] .btn:not(:hover),[data-theme=light] select,[data-theme=light] dialog input{background:#fff;color:#12131a}
+[data-theme=light] .sim.proj{background:linear-gradient(#fff,#fff) padding-box,var(--rgb) border-box;color:#12131a}
+[data-theme=light] .sim{--ink:#111;--line:#0003}
+[data-theme=light] .tut aside a[aria-current]{background:#111;color:#fff}
+[data-theme=light] .var{color:#111}
+[data-theme=light] #bg,[data-theme=light] header img,[data-theme=light] .brand img{filter:invert(.85)}
+.kp pre,.kp pre button{color:#eee}.kp pre button{background:#111!important}

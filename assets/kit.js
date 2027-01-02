@@ -49,3 +49,8 @@ addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key==='k'){e.prevent
  if(dlg.open||e.altKey||e.ctrlKey||e.metaKey||e.shiftKey||e.target.closest('input,select,textarea,pre'))return;
  const a=e.key==='ArrowLeft'?q('.prev'):e.key==='ArrowRight'?q('.next'):null;if(a)location=a.href});
 })();
+// Dark / light switch
+(()=>{const R=document.documentElement,b=Object.assign(document.createElement('button'),{className:'theme'});
+const show=()=>b.textContent=R.dataset.theme==='light'?'Dark mode':'Light mode';
+b.onclick=()=>{R.dataset.theme=R.dataset.theme==='light'?'dark':'light';try{localStorage.theme=R.dataset.theme}catch(e){}show()};
+show();document.querySelector('.kn .links').append(b)})();
