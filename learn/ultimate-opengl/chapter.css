@@ -1,0 +1,10 @@
+:root{--ink:#f4f4f4;--mute:#a8a8a8;--line:#ffffff30}
+.tabs{margin:18px 0}.tabs .bar{display:flex;gap:6px}.tabs pre{margin-top:6px}.tabs .py,[data-lang=py] .tabs .cpp{display:none}[data-lang=py] .tabs .py{display:block}
+[data-lang=cpp] [data-l=cpp],[data-lang=py] [data-l=py]{background:#fff;color:#000}
+.ph{border:2px dashed #888;padding:34px 16px;margin:18px 0;text-align:center}.ph b,.ph span{display:block}.ph span{color:var(--mute)}
+.tw{overflow-x:auto}table{border-collapse:collapse;width:100%}td,th{border:1px solid var(--line);padding:6px 10px;text-align:left}.lang{margin-bottom:-8px;font-size:14px}.hero h1{overflow-wrap:anywhere}.sim{border:1px solid var(--line);padding:14px;margin:18px 0}.sim canvas{width:100%;background:#000}.ctl{display:flex;flex-wrap:wrap;gap:8px 16px;margin:10px 0}.ctl select{background:#000;color:#fff;font:inherit}
+
+.ph small{display:block;color:var(--mute)}.shot{display:block;max-width:100%;margin:18px auto}
+.shot{height:auto;width:100%;cursor:zoom-in}
+.math{font:italic 20px/1.6 "Cambria Math",Cambria,"Times New Roman",serif;text-align:center;margin:12px 0;overflow-x:auto}.var{font:italic 1.05em Cambria,"Times New Roman",serif;color:var(--ink)}
+.kp .tabs .bar{height:auto;background:none;margin:0}.kp .ph{display:none}.kp img.shot{max-width:100%}

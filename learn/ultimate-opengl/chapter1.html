@@ -1,0 +1,2175 @@
+<!doctype html>
+<html lang="en" data-root="../../" data-page="learn" data-course="ultimate-opengl" data-lesson="chapter1">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Introduction to OpenGL | RGN Graphics</title>
+<meta name="description" content="Chapter 1: Introduction to OpenGL">
+<link rel="canonical" href="https://graphics.rgnlabs.in/learn/ultimate-opengl/chapter1.html">
+<link rel="icon" href="../../favicon.ico">
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;900&family=Chakra+Petch:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/kit.css">
+<link rel="stylesheet" href="chapter.css">
+<!-- Google Analytics 4 - RGN Laboratory -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-ENH3Y7BDR1"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-ENH3Y7BDR1');
+</script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4842078628858594"
+     crossorigin="anonymous"></script>
+</head>
+<body class="kp">
+<main>
+<h1>Chapter 1 - Introduction to OpenGL</h1>
+<p>This chapter introduces OpenGL, examines a first OpenGL program, explains OpenGL syntax and explores the rendering pipeline. It then discusses the first program in detail. </p>
+<h2>1.1 What is Computer Graphics?</h2>
+<p>Before understanding OpenGL, we need to understand computer graphics itself.</p>
+<p>Imagine opening a video game.</p>
+<p>You see:</p>
+<ul>
+<li>Buildings</li>
+<li>Roads</li>
+<li>Trees</li>
+<li>Cars</li>
+<li>Characters</li>
+<li>Shadows</li>
+<li>Water</li>
+<li>Clouds</li>
+<li>Lighting and reflections</li>
+</ul>
+<p>All these things are generated or displayed using computer graphics techniques.</p>
+<p><strong>Computer graphics is the field of computer science concerned with creating, manipulating and displaying visual information using computers.</strong></p>
+<p>In simple words:</p>
+<p>Computer graphics means making computers create pictures, shapes, animations and 3D worlds.</p>
+<h3>1.1.1 Two-dimensional graphics (2D)</h3>
+<p>2D graphics deal with objects that have two dimensions:</p>
+<ul>
+<li>Width</li>
+<li>Height</li>
+</ul>
+<p>Examples:</p>
+<div class="ph" data-img="images/photo-01.jpg"><b>Photo goes here</b><span>Geometric shapes</span><small>images/photo-01.jpg</small></div>
+
+<p><strong>Geometric shapes</strong></p>
+<p>Circles, squares and triangles.</p>
+<div class="ph" data-img="images/photo-02.jpg"><b>Photo goes here</b><span>2D games</span><small>images/photo-02.jpg</small></div>
+
+<p><strong>2D games</strong></p>
+<p>Characters moving across a flat scene.</p>
+<div class="ph" data-img="images/photo-03.jpg"><b>Photo goes here</b><span>Illustrations</span><small>images/photo-03.jpg</small></div>
+
+<p><strong>Illustrations</strong></p>
+<p>Drawings and diagrams.</p>
+<div class="ph" data-img="images/photo-04.jpg"><b>Photo goes here</b><span>Data visualization</span><small>images/photo-04.jpg</small></div>
+
+<p><strong>Data visualization</strong></p>
+<p>Graphs, charts and plots.</p>
+<p>A 2D point is represented using two coordinates:</p>
+<div class="math">P = (x, y)</div>
+<p>For example:</p>
+<div class="math">P = (3, 5)</div>
+<p>This means:</p>
+<ul>
+<li>Move 3 units horizontally.</li>
+<li>Move 5 units vertically.</li>
+</ul>
+<h3>1.1.2 Three-dimensional graphics (3D)</h3>
+<p>3D graphics introduce one more dimension: depth.</p>
+<p>Now an object has:</p>
+<ul>
+<li>Width</li>
+<li>Height</li>
+<li>Depth</li>
+</ul>
+<p>A 3D point is represented as:</p>
+<div class="math">P = (x, y, z)</div>
+<p>For example:</p>
+<div class="math">P = (3, 5, 2)</div>
+<p>Here:</p>
+<ul>
+<li><span class="var">x = 3</span>: horizontal position.</li>
+<li><span class="var">y = 5</span>: vertical position.</li>
+<li><span class="var">z = 2</span>: depth position.</li>
+</ul>
+<div class="ph" data-img="images/photo-05.jpg"><b>Photo goes here</b><span>Mathematics for Quantum Mechanics: Coordinate Systems | by Organized Curiosity | Medium</span><small>images/photo-05.jpg</small></div>
+
+<div class="ph" data-img="images/photo-06.jpg"><b>Photo goes here</b><span>Three Dimensional Cube with Axes – Royalty-Free Vector | VectorStock</span><small>images/photo-06.jpg</small></div>
+
+<div class="ph" data-img="images/photo-07.jpg"><b>Photo goes here</b><span>RENDER FOTOREALISTA - SALÓN MIRAGE :: Behance</span><small>images/photo-07.jpg</small></div>
+
+<div class="ph" data-img="images/photo-08.jpg"><b>Photo goes here</b><span>Coordinate Spaces and Moving among Them | Essential Mathematics for Graphics (Shader) Programming | InformIT</span><small>images/photo-08.jpg</small></div>
+
+<div class="ph" data-img="images/photo-09.jpg"><b>Photo goes here</b><span>Specific Requirements for Metamodeling for Extended Reality | Springer Nature Link</span><small>images/photo-09.jpg</small></div>
+
+<div class="ph" data-img="images/photo-10.jpg"><b>Photo goes here</b><span>The Render Café | Premium Architectural Visualization Studio</span><small>images/photo-10.jpg</small></div>
+
+<div class="ph" data-img="images/photo-11.jpg"><b>Photo goes here</b><span>Important: The computer screen is still a flat 2D surface. Even when displaying a 3D world, the final result must eventually be converted into a 2D image.</span><small>images/photo-11.jpg</small></div>
+
+<p><strong>Important:</strong> The computer screen is still a flat 2D surface. Even when displaying a 3D world, the final result must eventually be converted into a 2D image.</p>
+<p>This conversion is one of the fundamental ideas behind computer graphics.</p>
+<h3>1.1.3 Where is computer graphics used?</h3>
+<div class="ph" data-img="images/photo-12.jpg"><b>Photo goes here</b><span>Video games</span><small>images/photo-12.jpg</small></div>
+
+<p><strong>Video games</strong></p>
+<div class="ph" data-img="images/photo-13.jpg"><b>Photo goes here</b><span>Architecture</span><small>images/photo-13.jpg</small></div>
+
+<p><strong>Architecture</strong></p>
+<div class="ph" data-img="images/photo-14.jpg"><b>Photo goes here</b><span>Engineering and CAD</span><small>images/photo-14.jpg</small></div>
+
+<p><strong>Engineering and CAD</strong></p>
+<div class="ph" data-img="images/photo-15.jpg"><b>Photo goes here</b><span>Medical visualization</span><small>images/photo-15.jpg</small></div>
+
+<p><strong>Medical visualization</strong></p>
+<div class="ph" data-img="images/photo-16.jpg"><b>Photo goes here</b><span>Scientific simulation</span><small>images/photo-16.jpg</small></div>
+
+<p><strong>Scientific simulation</strong></p>
+<div class="ph" data-img="images/photo-17.jpg"><b>Photo goes here</b><span>Animation and films</span><small>images/photo-17.jpg</small></div>
+
+<p><strong>Animation and films</strong></p>
+<h2>1.2 What is OpenGL?</h2>
+<p>Now we come to the central topic of this book.</p>
+<p><strong>OpenGL stands for Open Graphics Library.</strong></p>
+<p>OpenGL is an API (Application Programming Interface) that allows software applications to communicate with graphics hardware and perform graphics operations.</p>
+<p>Let's understand this carefully.</p>
+<h3>What is an API?</h3>
+<p>API stands for Application Programming Interface.</p>
+<p>It is a collection of predefined functions and rules that allows one software component to communicate with another.</p>
+<p>Consider a simple example.</p>
+<p>You want to draw a triangle on the screen.</p>
+<p>Without a graphics API, you would have to deal with many low-level graphics hardware operations yourself.</p>
+<p>With OpenGL, you can issue graphics commands that request the GPU to perform the necessary operations.</p>
+<p>For example:</p>
+<div class="tabs"><div class="bar"><button data-l="cpp">C++</button><button data-l="py">Python</button></div><div class="cpp"><pre tabindex="0"><code>glDrawArrays(GL_TRIANGLES, 0, 3);</code></pre></div><div class="py"><pre tabindex="0"><code>glDrawArrays(GL_TRIANGLES, 0, 3)</code></pre></div></div>
+
+<p>This command tells OpenGL to draw three vertices as a triangle, assuming the required vertex data and rendering state have already been configured.</p>
+<p>Think of OpenGL as a translator between your graphics application and the graphics hardware.</p>
+<div class="ph" data-img="images/photo-18.jpg"><b>Photo goes here</b><span>PPT - Chapter 2: Graphics Programming Part 1: Background PowerPoint Presentation - ID:4496274</span><small>images/photo-18.jpg</small></div>
+
+<h3>What is a GPU?</h3>
+<p>GPU stands for Graphics Processing Unit.</p>
+<p>It is a processor designed to perform graphics-related calculations efficiently, including many operations that can be executed in parallel.</p>
+<p>Consider a 3D scene containing a million triangles.</p>
+<p>Each triangle contains vertices, and those vertices need mathematical processing before appearing on the screen.</p>
+<p>A GPU can process large numbers of graphics operations in parallel, making it suitable for rendering complex scenes.</p>
+<p><strong>CPU vs GPU</strong></p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>CPU</th>
+<th>GPU</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>General-purpose processor</td>
+<td>Specialized parallel processor</td>
+</tr>
+<tr>
+<td>Handles application logic</td>
+<td>Handles graphics and parallel computations</td>
+</tr>
+<tr>
+<td>Usually fewer powerful cores</td>
+<td>Usually many smaller processing units</td>
+</tr>
+<tr>
+<td>Runs much of your Python code</td>
+<td>Executes graphics shader programs</td>
+</tr>
+</tbody>
+</table></div>
+<p>The distinction is simplified: modern CPUs and GPUs both support parallel work, but they are designed with different priorities.</p>
+<h3>1.2.1 What OpenGL does and does not do</h3>
+<p>This is an important concept from the book.</p>
+<p>OpenGL provides graphics functionality, but it is not a complete application development framework.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>OpenGL does</th>
+<th>OpenGL does not</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Process graphics data</td>
+<td>Create your application window</td>
+</tr>
+<tr>
+<td>Render points, lines and triangles</td>
+<td>Handle all keyboard input</td>
+</tr>
+<tr>
+<td>Execute shaders</td>
+<td>Automatically create 3D models</td>
+</tr>
+<tr>
+<td>Perform texture mapping</td>
+<td>Automatically load JPEG files</td>
+</tr>
+<tr>
+<td>Perform depth testing</td>
+<td>Provide your complete game engine</td>
+</tr>
+<tr>
+<td>Generate framebuffer images</td>
+<td>Handle your entire application interface</td>
+</tr>
+</tbody>
+</table></div>
+<p>For example, when working with Python, you might use:</p>
+<ul>
+<li><strong>Pygame:</strong> Window creation and keyboard/mouse events.</li>
+<li><strong>PyOpenGL:</strong> Accessing OpenGL functions.</li>
+<li><strong>NumPy:</strong> Mathematical calculations and vertex data.</li>
+<li><strong>Pillow:</strong> Loading image files.</li>
+</ul>
+<p>The book uses C/C++ examples and GLUT for some application setup, but the underlying OpenGL concepts can also be implemented in Python.</p>
+<h3>1.2.2 OpenGL is hardware-independent</h3>
+<p>What does hardware-independent mean?</p>
+<p>Suppose you write an OpenGL program on one computer.</p>
+<p>You should not need to rewrite the entire graphics application just because another computer has a different GPU manufacturer.</p>
+<p>OpenGL defines a common interface. The graphics driver and implementation handle the hardware-specific details.</p>
+<p>This is why OpenGL can work across different supported graphics systems.</p>
+<h3>1.2.3 OpenGL as a client-server system</h3>
+<p>The book also describes OpenGL using a client-server model.</p>
+<ul>
+<li><strong>Client:</strong> The application you write.</li>
+<li><strong>Server:</strong> The OpenGL implementation that receives and processes graphics commands.</li>
+</ul>
+<p>This does not necessarily mean the application and GPU are on different computers.</p>
+<p>It is a software architecture concept describing how graphics commands are submitted and processed.</p>
+<div class="ph" data-img="images/photo-19.jpg"><b>Photo goes here</b><span>how shaders work in OpenGL · Unity3d</span><small>images/photo-19.jpg</small></div>
+
+<hr />
+<h2>1.3 Your First Look at an OpenGL Program</h2>
+<p>Now let's understand what an OpenGL program actually looks like.</p>
+<p>The book introduces a program called <code>triangles.cpp</code>, which renders a triangle using OpenGL.</p>
+<p>The idea is simple:</p>
+<ol>
+<li>Create a window.</li>
+<li>Initialize OpenGL.</li>
+<li>Prepare the triangle's vertex data.</li>
+<li>Create and compile shaders.</li>
+<li>Send the data to the GPU.</li>
+<li>Execute a drawing command.</li>
+<li>Display the result.</li>
+</ol>
+<div class="ph" data-img="images/photo-20.jpg"><b>Photo goes here</b><span>Building graphics applications using modern OpenGL (Shaders)</span><small>images/photo-20.jpg</small></div>
+
+<h3>1.3.1 What is a vertex?</h3>
+<p>A vertex is a point that describes the position of an object.</p>
+<p>For example, a triangle consists of three vertices.</p>
+<div class="ph" data-img="images/photo-21.jpg"><b>Photo goes here</b><span>Using Sceneform to Develop &lt;i&gt;Can It Fit?&lt;/i&gt; For Android (Part 2) · The Edmunds Tech Blog</span><small>images/photo-21.jpg</small></div>
+
+<p>We can represent its vertices mathematically:</p>
+<div class="math">A = (-0.5, -0.5)</div>
+<div class="math">B = (0.5, -0.5)</div>
+<div class="math">C = (0, 0.5)</div>
+<p>These three points describe a triangle.</p>
+<p>In a 3D application, we normally use three coordinates per vertex:</p>
+<div class="math">A = (-0.5, -0.5, 0)</div>
+<div class="math">B = (0.5, -0.5, 0)</div>
+<div class="math">C = (0, 0.5, 0)</div>
+<p>Notice that all three vertices have <span class="var">z = 0</span>. Therefore, this triangle lies in the XY plane.</p>
+<h3>1.3.2 What is vertex data?</h3>
+<p>Vertex data is the information associated with each vertex.</p>
+<p>It can contain:</p>
+<ul>
+<li>Position</li>
+<li>Color</li>
+<li>Normal</li>
+<li>Texture coordinates</li>
+</ul>
+<p>For our simple triangle:</p>
+<div class="tabs"><div class="bar"><button data-l="cpp">C++</button><button data-l="py">Python</button></div><div class="cpp"><pre tabindex="0"><code>float vertices[] = {
+    -0.5f, -0.5f, 0.0f,
+     0.5f, -0.5f, 0.0f,
+     0.0f,  0.5f, 0.0f
+};</code></pre></div><div class="py"><pre tabindex="0"><code>vertices = [
+    -0.5, -0.5, 0.0,
+     0.5, -0.5, 0.0,
+     0.0,  0.5, 0.0
+]</code></pre></div></div>
+
+<p>This is simply a list of coordinates.</p>
+<p>The GPU needs this information to understand what geometry it should process.</p>
+<h3>1.3.3 What are shaders?</h3>
+<p>A shader is a small program that executes on the GPU.</p>
+<p>Instead of the CPU calculating everything related to graphics, we can write specialized programs that tell the GPU how to process graphics data.</p>
+<p>Two important shaders are:</p>
+<p><strong>Vertex shader:</strong> Processes individual vertices.</p>
+<p><strong>Fragment shader:</strong> Determines the color of individual fragments.</p>
+<p>We will study shaders deeply in Chapter 2.</p>
+<p>For now, remember:</p>
+<ul>
+<li>Vertex shader = processes vertex information.</li>
+<li>Fragment shader = calculates fragment color.</li>
+</ul>
+<hr />
+<h2>1.4 OpenGL Syntax</h2>
+<p>The book explains that OpenGL uses a particular naming convention for its functions.</p>
+<p>Let's understand it.</p>
+<p>Consider:</p>
+<div class="tabs"><div class="bar"><button data-l="cpp">C++</button><button data-l="py">Python</button></div><div class="cpp"><pre tabindex="0"><code>glDrawArrays(GL_TRIANGLES, 0, 3);</code></pre></div><div class="py"><pre tabindex="0"><code>glDrawArrays(GL_TRIANGLES, 0, 3)</code></pre></div></div>
+
+<p>Break it down:</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Part</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>gl</code></td>
+<td>OpenGL function prefix</td>
+</tr>
+<tr>
+<td><code>DrawArrays</code></td>
+<td>Function name</td>
+</tr>
+<tr>
+<td><code>GL_TRIANGLES</code></td>
+<td>Draw using triangles</td>
+</tr>
+<tr>
+<td><code>0</code></td>
+<td>Starting vertex</td>
+</tr>
+<tr>
+<td><code>3</code></td>
+<td>Number of vertices</td>
+</tr>
+</tbody>
+</table></div>
+<h3>1.4.1 OpenGL function naming</h3>
+<p>Many OpenGL functions begin with <code>gl</code>.</p>
+<p>Examples:</p>
+<div class="tabs"><div class="bar"><button data-l="cpp">C++</button><button data-l="py">Python</button></div><div class="cpp"><pre tabindex="0"><code>glClear()
+glCreateShader()
+glCompileShader()
+glDrawArrays()
+glBindBuffer()</code></pre></div><div class="py"><pre tabindex="0"><code>glClear()
+glCreateShader()
+glCompileShader()
+glDrawArrays()
+glBindBuffer()</code></pre></div></div>
+
+<p>OpenGL constants generally begin with <code>GL_</code>.</p>
+<p>Examples:</p>
+<div class="tabs"><div class="bar"><button data-l="cpp">C++</button><button data-l="py">Python</button></div><div class="cpp"><pre tabindex="0"><code>GL_TRIANGLES
+GL_COLOR_BUFFER_BIT
+GL_DEPTH_BUFFER_BIT
+GL_ARRAY_BUFFER</code></pre></div><div class="py"><pre tabindex="0"><code>GL_TRIANGLES
+GL_COLOR_BUFFER_BIT
+GL_DEPTH_BUFFER_BIT
+GL_ARRAY_BUFFER</code></pre></div></div>
+
+<h3>1.4.2 Function suffixes</h3>
+<p>Some OpenGL function names contain suffixes that indicate the type of data they work with.</p>
+<p>For example:</p>
+<div class="tabs"><div class="bar"><button data-l="cpp">C++</button><button data-l="py">Python</button></div><div class="cpp"><pre tabindex="0"><code>glUniform1f()
+glUniform2f()
+glUniform3f()
+glUniform4f()</code></pre></div><div class="py"><pre tabindex="0"><code>glUniform1f()
+glUniform2f()
+glUniform3f()
+glUniform4f()</code></pre></div></div>
+
+<p>The numbers indicate the number of components.</p>
+<ul>
+<li><code>1f</code>: One floating-point value.</li>
+<li><code>2f</code>: Two floating-point values.</li>
+<li><code>3f</code>: Three floating-point values.</li>
+<li><code>4f</code>: Four floating-point values.</li>
+</ul>
+<p>Example:</p>
+<div class="tabs"><div class="bar"><button data-l="cpp">C++</button><button data-l="py">Python</button></div><div class="cpp"><pre tabindex="0"><code>glUniform3f(location, 1.0, 0.0, 0.0)</code></pre></div><div class="py"><pre tabindex="0"><code>glUniform3f(location, 1.0, 0.0, 0.0)</code></pre></div></div>
+
+<p>This sends three floating-point values, which could represent an RGB color.</p>
+<p>The book provides a more comprehensive table of suffixes and argument types in Chapter 1.</p>
+<p><strong>Blog illustration to include:</strong></p>
+<p>Create an interactive OpenGL function decoder.</p>
+<p>The visitor enters:</p>
+<div class="tabs"><div class="bar"><button data-l="cpp">C++</button><button data-l="py">Python</button></div><div class="cpp"><pre tabindex="0"><code>glUniform4f()</code></pre></div><div class="py"><pre tabindex="0"><code>glUniform4f()</code></pre></div></div>
+
+<p>The website visually explains:</p>
+<ul>
+<li><code>gl</code> → OpenGL</li>
+<li><code>Uniform</code> → Uniform variable</li>
+<li><code>4</code> → Four components</li>
+<li><code>f</code> → Floating-point values</li>
+</ul>
+<p>This is a particularly useful beginner-friendly interactive feature.</p>
+<div class="ph"><b>Illustration goes here</b><span>Blog illustration to include</span></div>
+
+<hr />
+<h2>1.5 OpenGL's Rendering Pipeline</h2>
+<p>(Most important concept in Chapter 1)</p>
+<p>This is one of the foundations of computer graphics.</p>
+<p>Before learning individual OpenGL functions, you should understand how a computer transforms mathematical geometry into an image.</p>
+<p><strong>Rendering</strong> means generating an image from geometric information, materials, textures, lighting and other scene properties.</p>
+<p>The rendering pipeline is the sequence of processing stages through which graphics data passes to produce the final image.</p>
+<p>Imagine you want to display a 3D car on your computer screen.</p>
+<p>You have to:</p>
+<ol>
+<li>Describe the car using geometry.</li>
+<li>Process its vertices.</li>
+<li>Organize the vertices into triangles.</li>
+<li>Determine which portions are visible.</li>
+<li>Convert triangles into screen fragments.</li>
+<li>Calculate the colors.</li>
+<li>Store the final image.</li>
+</ol>
+<p>This entire process is called the rendering pipeline.</p>
+<h3>1.5.1 Complete rendering pipeline</h3>
+<div class="ph" data-img="images/photo-22.jpg"><b>Photo goes here</b><span>Introduction to Modern OpenGL</span><small>images/photo-22.jpg</small></div>
+
+<p>Let's understand every stage.</p>
+<p>The book discusses these stages in Chapter 1, including vertex shading, tessellation, geometry shading, primitive assembly, clipping, rasterization, fragment shading and per-fragment operations. </p>
+<h3>Stage 1: Preparing to send data to OpenGL</h3>
+<p>Before drawing anything, your application must prepare the information needed by OpenGL.</p>
+<p>For example, suppose you want to draw a cube.</p>
+<p>You need information such as:</p>
+<ul>
+<li>Coordinates of its vertices.</li>
+<li>Color information.</li>
+<li>Texture coordinates.</li>
+<li>Other attributes required by your shaders.</li>
+</ul>
+<p>Example:</p>
+<div class="tabs"><div class="bar"><button data-l="cpp">C++</button><button data-l="py">Python</button></div><div class="cpp"><pre tabindex="0"><code>float vertices[] = {
+    -1.0f, -1.0f, 1.0f,
+     1.0f, -1.0f, 1.0f,
+     1.0f,  1.0f, 1.0f,
+    -1.0f,  1.0f, 1.0f
+};</code></pre></div><div class="py"><pre tabindex="0"><code>vertices = [
+    -1.0, -1.0,  1.0,
+     1.0, -1.0,  1.0,
+     1.0,  1.0,  1.0,
+    -1.0,  1.0,  1.0
+]</code></pre></div></div>
+
+<p>These coordinates describe four corners of one face of a cube.</p>
+<p><strong>Simple explanation:</strong> Before cooking, you collect and prepare the ingredients. Similarly, before rendering, you prepare your graphics data.</p>
+<p><strong>Blog illustration:</strong> Show a 3D cube with its vertices highlighted and numbered.</p>
+<div class="ph"><b>Illustration goes here</b><span>Blog illustration Show a 3D cube with its vertices highlighted and numbered.</span></div>
+
+<h3>Stage 2: Sending data to OpenGL</h3>
+<p>Once the data is prepared, it must be transferred to the graphics system.</p>
+<p>This is commonly done using GPU buffer objects.</p>
+<p>A buffer is simply a region of memory used to store graphics data.</p>
+<p>Think of it as a storage box.</p>
+<p>You put vertex information into the box, and the GPU can access that information when executing drawing commands.</p>
+<p>For example:</p>
+<div class="tabs"><div class="bar"><button data-l="cpp">C++</button><button data-l="py">Python</button></div><div class="cpp"><pre tabindex="0"><code>#include &lt;vector&gt;
+
+std::vector&lt;float&gt; vertices = {
+    -0.5f, -0.5f, 0.0f,
+     0.5f, -0.5f, 0.0f,
+     0.0f,  0.5f, 0.0f
+};</code></pre></div><div class="py"><pre tabindex="0"><code>import numpy as np
+
+vertices = np.array([
+    -0.5, -0.5, 0.0,
+     0.5, -0.5, 0.0,
+     0.0,  0.5, 0.0
+], dtype=np.float32)</code></pre></div></div>
+
+<p>This prepares the vertex data in a format suitable for transferring to OpenGL.</p>
+<p><strong>Important terms:</strong></p>
+<ul>
+<li>CPU memory: Memory accessible to your application and CPU.</li>
+<li>GPU memory: Memory used by the graphics processor.</li>
+<li>Buffer object: An OpenGL-managed data-storage object.</li>
+</ul>
+<p><strong>Blog simulation:</strong> Display a CPU memory box and GPU memory box. Allow the visitor to press a button called "Upload Vertex Data" and watch the vertices move into the GPU buffer.</p>
+<div class="ph"><b>Simulation goes here</b><span>Blog simulation Display a CPU memory box and GPU memory box. Allow the visitor to press a button called &quot;Upload Vertex Data&quot; and watch the vertices move into the GPU buffer.</span></div>
+
+<h3>Stage 3: Vertex Shading</h3>
+<div class="ph" data-img="images/photo-23.jpg"><b>Photo goes here</b><span>How a Triangle Travels — A Mobile GPU Itinerary ( ARM Mali vs Qualcomm Adreno comparison) | by Ankit Singh | Medium</span><small>images/photo-23.jpg</small></div>
+
+<p>Now the vertex shader starts processing the vertices.</p>
+<p>Remember that a vertex contains information such as its position, color and texture coordinates.</p>
+<p>The vertex shader can perform calculations on this information.</p>
+<p>For example, suppose a vertex is initially located at:</p>
+<div class="math">P = (1, 2, 0)</div>
+<p>We want to move it 2 units to the right.</p>
+<p>The new position becomes:</p>
+<div class="math">P' = (3, 2, 0)</div>
+<p>The vertex shader can perform this kind of transformation.</p>
+<p>It can also calculate lighting-related information and pass attributes to later shader stages.</p>
+<p><strong>Important:</strong> A vertex shader is executed for each vertex processed by a drawing command.</p>
+<p><strong>Blog simulation: Vertex Transformation Laboratory</strong></p>
+<p>Provide:</p>
+<ul>
+<li>An original triangle.</li>
+<li>X, Y and Z position controls.</li>
+<li>Rotation controls.</li>
+<li>Scaling controls.</li>
+</ul>
+<p>When the visitor changes a value, show the transformed triangle immediately.</p>
+<div class="ph"><b>Simulation goes here</b><span>Blog simulation Vertex Transformation Laboratory</span></div>
+
+<h3>Stage 4: Tessellation Shading</h3>
+<div class="ph" data-img="images/photo-24.jpg"><b>Photo goes here</b><span>STL vs 3MF: ¿qué formato elegir para tu modelo 3D? - 3Dnatives</span><small>images/photo-24.jpg</small></div>
+
+<p>Tessellation means dividing a larger geometric surface into smaller geometric pieces.</p>
+<p>Let's understand with an example.</p>
+<p>Imagine you have a square.</p>
+<p>Initially, it is represented using only a few vertices.</p>
+<p>Now divide it into smaller squares.</p>
+<p>Continue dividing it.</p>
+<p>Eventually, you obtain a much denser mesh.</p>
+<p>This process is called tessellation.</p>
+<p>Why do we need it?</p>
+<p>Suppose you want to render a highly detailed curved object.</p>
+<p>A simple mesh might not represent its shape accurately.</p>
+<p>By generating additional geometry, tessellation can help create smoother and more detailed surfaces.</p>
+<p>The book explains that this stage uses patches and can involve tessellation control and tessellation evaluation shaders.</p>
+<p>We will study these in Chapter 9.</p>
+<p><strong>Simple analogy:</strong> Imagine drawing a circle using only four straight lines. It looks like a rough polygon. Add more subdivisions and it begins to look smoother.</p>
+<p><strong>Blog simulation: Mesh Subdivision Explorer</strong></p>
+<p>Give the visitor a slider:</p>
+<ul>
+<li>Level 1: Very few polygons.</li>
+<li>Level 2: More polygons.</li>
+<li>Level 3: Detailed mesh.</li>
+<li>Level 4: Highly subdivided mesh.</li>
+</ul>
+<p>Display the polygon count and mesh appearance at each level.</p>
+<div class="ph"><b>Simulation goes here</b><span>Blog simulation Mesh Subdivision Explorer</span></div>
+
+<h3>Stage 5: Geometry Shading</h3>
+<div class="ph" data-img="images/photo-25.jpg"><b>Photo goes here</b><span>PPT - Direct3D Part 2 PowerPoint Presentation, free download - ID:901273</span><small>images/photo-25.jpg</small></div>
+
+<p>The geometry shader is another programmable stage.</p>
+<p>It works with geometric primitives rather than processing only individual vertices.</p>
+<p>What is a primitive?</p>
+<p>A primitive is a basic geometric unit such as:</p>
+<ul>
+<li>Point</li>
+<li>Line</li>
+<li>Triangle</li>
+</ul>
+<p>A geometry shader can process an incoming primitive and generate additional primitives.</p>
+<p>For example:</p>
+<p>Input:</p>
+<p>One triangle.</p>
+<p>Output:</p>
+<p>Several triangles.</p>
+<p>This is called geometry amplification.</p>
+<p><strong>Real-world applications:</strong></p>
+<ul>
+<li>Particle effects.</li>
+<li>Generating additional geometry.</li>
+<li>Certain fur and hair rendering techniques.</li>
+<li>Rendering geometry in multiple views.</li>
+</ul>
+<p>We will study geometry shaders in Chapter 10.</p>
+<p><strong>Blog simulation:</strong> Give the visitor one triangle and a button called "Amplify Geometry". Every click generates additional triangles, with the output primitive count displayed.</p>
+<div class="ph"><b>Simulation goes here</b><span>Blog simulation Give the visitor one triangle and a button called &quot;Amplify Geometry&quot;. Every click generates additional triangles, with the output primitive count displayed.</span></div>
+
+<h3>Stage 6: Primitive Assembly</h3>
+<div class="ph" data-img="images/photo-26.jpg"><b>Photo goes here</b><span>pict</span><small>images/photo-26.jpg</small></div>
+
+<p>Now OpenGL needs to understand how vertices are grouped into geometric objects.</p>
+<p>Suppose you provide six vertices.</p>
+<p>Those vertices could represent:</p>
+<ul>
+<li>Six individual points.</li>
+<li>Three independent lines.</li>
+<li>Two independent triangles.</li>
+</ul>
+<p>The interpretation depends on the drawing mode.</p>
+<p>For example:</p>
+<div class="tabs"><div class="bar"><button data-l="cpp">C++</button><button data-l="py">Python</button></div><div class="cpp"><pre tabindex="0"><code>glDrawArrays(GL_TRIANGLES, 0, 6);</code></pre></div><div class="py"><pre tabindex="0"><code>glDrawArrays(GL_TRIANGLES, 0, 6)</code></pre></div></div>
+
+<p>This tells OpenGL to interpret the six vertices as two independent triangles.</p>
+<p>Primitive assembly organizes the processed vertices into their corresponding primitives.</p>
+<p><strong>Simple analogy:</strong> You have six LEGO pieces. Primitive assembly determines how the pieces are grouped to form the intended structures.</p>
+<p><strong>Blog illustration:</strong> Show six numbered vertices and allow the visitor to switch between points, lines and triangles.</p>
+<div class="ph"><b>Illustration goes here</b><span>Blog illustration Show six numbered vertices and allow the visitor to switch between points, lines and triangles.</span></div>
+
+<h3>Stage 7: Clipping</h3>
+<div class="ph" data-img="images/photo-27.jpg"><b>Photo goes here</b><span>INTRODUCTION TO GAME GRAPHICS - DEV Community</span><small>images/photo-27.jpg</small></div>
+
+<p>Imagine you are drawing a triangle, but part of the triangle extends outside the visible screen region.</p>
+<p>Should OpenGL draw everything outside the screen?</p>
+<p>No.</p>
+<p>Clipping removes or modifies the portions of primitives that fall outside the relevant viewing boundaries.</p>
+<p>Consider a triangle that partially extends beyond the viewport.</p>
+<p>Before clipping:</p>
+<ul>
+<li>Part of the triangle is visible.</li>
+<li>Part of the triangle is outside the viewport.</li>
+</ul>
+<p>After clipping:</p>
+<ul>
+<li>The visible portion is retained.</li>
+<li>The outside portion is discarded.</li>
+</ul>
+<p><strong>Important terminology:</strong></p>
+<ul>
+<li>Viewport: The region of the window where the rendered image is displayed.</li>
+<li>Clipping: Removing portions of geometry outside the relevant clipping boundaries.</li>
+</ul>
+<p>The book explains that clipping is handled automatically by OpenGL.</p>
+<p><strong>Blog simulation: Clipping Laboratory</strong></p>
+<p>Allow the visitor to move a triangle across a rectangular viewing region.</p>
+<p>Display the original triangle and the clipped result side by side.</p>
+<div class="ph"><b>Simulation goes here</b><span>Blog simulation Clipping Laboratory</span></div>
+
+<h3>Stage 8: Rasterization</h3>
+<div class="ph" data-img="images/photo-28.jpg"><b>Photo goes here</b><span>How Computers Draw 3D Worlds</span><small>images/photo-28.jpg</small></div>
+
+<p>This is an extremely important concept.</p>
+<p>Until this stage, we have mostly been dealing with mathematical geometry.</p>
+<p>But the computer screen cannot directly display mathematical triangles.</p>
+<p>It displays pixels.</p>
+<p>Rasterization converts geometric primitives into fragments corresponding to potential pixel locations.</p>
+<p>Let's understand with a simple example.</p>
+<p>Imagine a triangle drawn over a grid.</p>
+<p>The rasterizer determines which grid locations are covered by that triangle and generates fragments for those locations.</p>
+<p><strong>What is a fragment?</strong></p>
+<p>A fragment is a candidate contribution to a pixel in the final image.</p>
+<p>A fragment is not necessarily a final pixel.</p>
+<p>It might be rejected later because of depth testing, stencil testing or other operations.</p>
+<p>This distinction is very important.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Pixel</th>
+<th>Fragment</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A location in the framebuffer image</td>
+<td>A candidate contribution to that location</td>
+</tr>
+<tr>
+<td>Part of the stored image</td>
+<td>May or may not update the image</td>
+</tr>
+<tr>
+<td>Final image element</td>
+<td>Intermediate rendering data</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Blog simulation: Rasterization Explorer</strong></p>
+<p>Create a triangle over a visible pixel grid.</p>
+<p>Allow visitors to:</p>
+<ul>
+<li>Zoom in.</li>
+<li>Change triangle size.</li>
+<li>Rotate the triangle.</li>
+<li>Highlight covered fragments.</li>
+<li>Show the resulting pixel coverage.</li>
+</ul>
+<p>This would be one of the most valuable illustrations in your computer graphics website.</p>
+<div class="ph"><b>Simulation goes here</b><span>Blog simulation Rasterization Explorer</span></div>
+
+<h3>Stage 9: Fragment Shading</h3>
+<div class="ph" data-img="images/photo-29.jpg"><b>Photo goes here</b><span>ARKit Theory: Vertices, Metal Shaders, UV Mapping and SCNProgram’s. | by Oscar de la Hera | AR Tips And Tricks | Medium</span><small>images/photo-29.jpg</small></div>
+
+<p>After rasterization, fragments are processed by the fragment shader.</p>
+<p>The fragment shader determines the color of each fragment.</p>
+<p>For example, imagine a triangle whose vertices have these colors:</p>
+<ul>
+<li>First vertex: Red.</li>
+<li>Second vertex: Green.</li>
+<li>Third vertex: Blue.</li>
+</ul>
+<p>The fragment shader can calculate the color of fragments across the triangle using interpolated vertex attributes.</p>
+<p>This can produce a smooth color transition.</p>
+<p>A fragment shader can also use:</p>
+<ul>
+<li>Textures.</li>
+<li>Lighting calculations.</li>
+<li>Material properties.</li>
+<li>Other information.</li>
+</ul>
+<p><strong>Simple analogy:</strong> Vertex shading helps determine where the triangle's vertices should be, while fragment shading helps determine what color the triangle's covered regions should have.</p>
+<p>The book makes this distinction explicitly. </p>
+<p><strong>Blog simulation: Color Interpolation Studio</strong></p>
+<p>Give the visitor three color selectors, one for each triangle vertex.</p>
+<p>When a color changes, update the triangle's gradient immediately.</p>
+<div class="ph"><b>Simulation goes here</b><span>Blog simulation Color Interpolation Studio</span></div>
+
+<h3>Stage 10: Per-Fragment Operations</h3>
+<p>This is the final major stage discussed in the introductory pipeline.</p>
+<p>Even after the fragment shader calculates a fragment's color, OpenGL may need to decide whether that fragment should actually update the image.</p>
+<p>This is where per-fragment operations become important.</p>
+<p>Some major operations include:</p>
+<p><strong>1. Depth testing</strong></p>
+<p>Determines whether a fragment is behind another object.</p>
+<p>For example, imagine two cubes:</p>
+<ul>
+<li>One cube is closer to the camera.</li>
+<li>Another cube is farther away.</li>
+</ul>
+<p>The depth test helps ensure that the closer visible surface appears in front.</p>
+<p><strong>2. Stencil testing</strong></p>
+<p>Allows rendering to be restricted based on values stored in a stencil buffer.</p>
+<p>It can be used for masking and special rendering effects.</p>
+<p><strong>3. Blending</strong></p>
+<p>Combines a new fragment's color with the color already stored in the framebuffer.</p>
+<p>For example, blending allows transparent-looking objects to be rendered.</p>
+<p><strong>4. Writing to the framebuffer</strong></p>
+<p>If the fragment passes the required tests, its output can update the corresponding framebuffer location.</p>
+<div class="ph" data-img="images/photo-30.jpg"><b>Photo goes here</b><span>Buffer de profondeur  Depth Buffer</span><small>images/photo-30.jpg</small></div>
+
+<p>We will explore these concepts deeply in Chapter 4.</p>
+<hr />
+<h2>1.6 Understanding the complete rendering pipeline</h2>
+<p>Let's connect everything.</p>
+<h3>From geometry to final image</h3>
+<ol>
+<li><strong>Prepare vertex data</strong></li>
+</ol>
+<p>Define positions, colors and other vertex attributes.</p>
+<ol start="2">
+<li><strong>Send data to OpenGL</strong></li>
+</ol>
+<p>Store the data in GPU-accessible buffers.</p>
+<ol start="3">
+<li><strong>Vertex shader</strong></li>
+</ol>
+<p>Process individual vertices.</p>
+<ol start="4">
+<li><strong>Tessellation shaders (optional)</strong></li>
+</ol>
+<p>Subdivide patches into additional geometry.</p>
+<ol start="5">
+<li><strong>Geometry shader (optional)</strong></li>
+</ol>
+<p>Process primitives and potentially generate more geometry.</p>
+<ol start="6">
+<li><strong>Primitive assembly</strong></li>
+</ol>
+<p>Organize vertices into points, lines or triangles.</p>
+<ol start="7">
+<li><strong>Clipping</strong></li>
+</ol>
+<p>Remove geometry outside the clipping region.</p>
+<ol start="8">
+<li><strong>Rasterization</strong></li>
+</ol>
+<p>Generate fragments from geometric primitives.</p>
+<ol start="9">
+<li><strong>Fragment shader</strong></li>
+</ol>
+<p>Calculate fragment colors and other outputs.</p>
+<ol start="10">
+<li>
+<p><strong>Per-fragment operations</strong></p>
+<p>Perform visibility tests and blending.</p>
+</li>
+<li>
+<p><strong>Framebuffer</strong></p>
+<p>Store the resulting image.</p>
+</li>
+</ol>
+<p>Remember that tessellation and geometry shaders are optional stages. The pipeline does not require every shader stage to be active.</p>
+<h2>1.7 What is a framebuffer?</h2>
+<p>A framebuffer is the destination where OpenGL stores rendered image data.</p>
+<p>Think of it as a digital canvas.</p>
+<p>When OpenGL draws a triangle, the resulting color information is eventually written into the framebuffer.</p>
+<p>The framebuffer can contain different types of attachments, including:</p>
+<ul>
+<li>Color attachments.</li>
+<li>Depth attachments.</li>
+<li>Stencil attachments.</li>
+</ul>
+<p>The book explains these in detail in Chapter 4.</p>
+<div class="ph" data-img="images/photo-31.jpg"><b>Photo goes here</b><span>The Graphics Rendering Pipeline 3 D SCENE Collection</span><small>images/photo-31.jpg</small></div>
+
+<hr />
+<h2>1.8 The first OpenGL program: Understanding its structure</h2>
+<p>The book's first program is written in C++ and uses GLUT for window creation and event handling.</p>
+<p>Let's understand the logical structure and translate the idea into Python.</p>
+<h3>Step 1: Import libraries</h3>
+<div class="tabs"><div class="bar"><button data-l="cpp">C++</button><button data-l="py">Python</button></div><div class="cpp"><pre tabindex="0"><code>#include &lt;GL/glew.h&gt;
+#include &lt;GLFW/glfw3.h&gt;
+#include &lt;iostream&gt;
+#include &lt;vector&gt;</code></pre></div><div class="py"><pre tabindex="0"><code>import pygame
+from OpenGL.GL import *
+from OpenGL.GL.shaders import *
+import numpy as np</code></pre></div></div>
+
+<ul>
+<li><code>pygame</code>: Creates the window and handles events.</li>
+<li><code>OpenGL.GL</code>: Provides OpenGL functions.</li>
+<li><code>OpenGL.GL.shaders</code>: Helps compile and link shaders.</li>
+<li><code>numpy</code>: Prepares numerical data.</li>
+</ul>
+<h3>Step 2: Initialize the window</h3>
+<div class="tabs"><div class="bar"><button data-l="cpp">C++</button><button data-l="py">Python</button></div><div class="cpp"><pre tabindex="0"><code>glfwInit();
+
+GLFWwindow* window =
+    glfwCreateWindow(800, 600, &quot;OpenGL&quot;, nullptr, nullptr);
+glfwMakeContextCurrent(window);
+glewInit();</code></pre></div><div class="py"><pre tabindex="0"><code>pygame.init()
+
+pygame.display.set_mode(
+    (800, 600),
+    pygame.OPENGL | pygame.DOUBLEBUF
+)</code></pre></div></div>
+
+<p>We create an 800 × 600 OpenGL window.</p>
+<p><code>DOUBLEBUF</code> enables double buffering.</p>
+<p>Double buffering means we render into a back buffer and then display it by swapping buffers.</p>
+<p>This helps prevent partially rendered images from appearing on the screen.</p>
+<h3>Step 3: Set the background color</h3>
+<div class="tabs"><div class="bar"><button data-l="cpp">C++</button><button data-l="py">Python</button></div><div class="cpp"><pre tabindex="0"><code>glClearColor(0.1f, 0.1f, 0.1f, 1.0f);</code></pre></div><div class="py"><pre tabindex="0"><code>glClearColor(0.1, 0.1, 0.1, 1.0)</code></pre></div></div>
+
+<p>This sets the color used when clearing the color buffer.</p>
+<p>The four values represent:</p>
+<ul>
+<li>Red.</li>
+<li>Green.</li>
+<li>Blue.</li>
+<li>Alpha (opacity).</li>
+</ul>
+<h3>Step 4: Clear the screen</h3>
+<div class="tabs"><div class="bar"><button data-l="cpp">C++</button><button data-l="py">Python</button></div><div class="cpp"><pre tabindex="0"><code>glClear(GL_COLOR_BUFFER_BIT);</code></pre></div><div class="py"><pre tabindex="0"><code>glClear(GL_COLOR_BUFFER_BIT)</code></pre></div></div>
+
+<p>This clears the color buffer.</p>
+<h3>Step 5: Create the rendering loop</h3>
+<div class="tabs"><div class="bar"><button data-l="cpp">C++</button><button data-l="py">Python</button></div><div class="cpp"><pre tabindex="0"><code>while (!glfwWindowShouldClose(window)) {
+    glClear(GL_COLOR_BUFFER_BIT);
+
+    glfwSwapBuffers(window);
+    glfwPollEvents();
+}
+
+glfwTerminate();</code></pre></div><div class="py"><pre tabindex="0"><code>running = True
+
+while running:
+    for event in pygame.event.get():
+        if event.type == pygame.QUIT:
+            running = False
+
+    glClear(GL_COLOR_BUFFER_BIT)
+
+    pygame.display.flip()
+
+pygame.quit()</code></pre></div></div>
+
+<p>This loop continuously processes window events, clears the frame and displays the result.</p>
+<p>This is only the window and rendering-loop foundation. A complete modern OpenGL triangle also needs vertex buffers, a vertex array object, compiled shaders and a drawing command.</p>
+<hr />
+<h2>Chapter 1 - Section 1.8: Our First Program: A Detailed Discussion</h2>
+<p><strong>Book:</strong> <em>OpenGL Programming Guide, 8th Edition</em>
+<strong>Main example:</strong> <code>triangles.cpp</code> - rendering two blue triangles in an OpenGL window.</p>
+<p>This section takes the first OpenGL program and explains how each part works. The program follows a structure that you will reuse in many OpenGL applications.</p>
+<p>We will study it in this order:</p>
+<ol>
+<li><code>main()</code> - creating the window and starting the application.</li>
+<li><code>init()</code> - preparing vertex data, buffers and shaders.</li>
+<li>Shader setup - understanding the vertex and fragment shaders.</li>
+<li>Connecting vertex data to shaders.</li>
+<li><code>display()</code> - drawing the triangles.</li>
+<li>Comparing the C++ and Python implementations.</li>
+</ol>
+<p>The book uses C++ with GLUT and GLEW. I'll explain that structure, then show the equivalent Python approach using PyOpenGL. </p>
+<h3>1. What are we trying to render?</h3>
+<div class="ph" data-img="images/photo-32.jpg"><b>Photo goes here</b><span>OpenGL Programming/GLStart/Tut3 - Wikibooks, open books for an open world</span><small>images/photo-32.jpg</small></div>
+
+<p>Our program renders <strong>two blue triangles</strong> inside a 512 × 512 window.</p>
+<p>To draw them, we provide six vertices:</p>
+<div class="tabs"><div class="bar"><button data-l="cpp">C++</button><button data-l="py">Python</button></div><div class="cpp"><pre tabindex="0"><code>GLfloat vertices[6][2] = {
+    { -0.90, -0.90 },
+    {  0.85, -0.90 },
+    { -0.90,  0.85 },
+
+    {  0.90, -0.85 },
+    {  0.90,  0.90 },
+    { -0.85,  0.90 }
+};</code></pre></div><div class="py"><pre tabindex="0"><code>vertices = np.array([
+    [-0.90, -0.90],
+    [ 0.85, -0.90],
+    [-0.90,  0.85],
+
+    [ 0.90, -0.85],
+    [ 0.90,  0.90],
+    [-0.85,  0.90]
+], dtype=np.float32)</code></pre></div></div>
+
+<p>Each vertex has two coordinates:</p>
+<ul>
+<li><code>x</code> - horizontal position.</li>
+<li><code>y</code> - vertical position.</li>
+</ul>
+<p>OpenGL's default visible coordinate range for this example is approximately -1 to +1 on both axes.</p>
+<div class="ph" data-img="images/photo-33.jpg"><b>Photo goes here</b><span>Python &amp; OpenGL for Scientific Visualization</span><small>images/photo-33.jpg</small></div>
+
+<p>The first three vertices form Triangle 1. The next three form Triangle 2.</p>
+<p><strong>Important:</strong> The CPU provides vertex data, but the GPU processes that data through the rendering pipeline to produce the final image.</p>
+<hr />
+<h3>2. Understanding the program structure</h3>
+<p>The program is divided into three major functions:</p>
+<p><strong>main()</strong></p>
+<p>Creates the window, initializes OpenGL and starts the event loop.</p>
+<p><strong>init()</strong></p>
+<p>Prepares vertex data, buffers, shaders and vertex attributes.</p>
+<p><strong>display()</strong></p>
+<p>Clears the screen and sends drawing commands to OpenGL.</p>
+<p>Let's understand each part.</p>
+<h3>3. Entering <code>main()</code></h3>
+<p>The first responsibility of <code>main()</code> is to create a window and establish an OpenGL context.</p>
+<h4>3.1 What is an OpenGL context?</h4>
+<p>An <strong>OpenGL context</strong> is an internal collection of information maintained by OpenGL. It stores the current settings, active objects and other state required to perform rendering operations.</p>
+<p>Think of it as the working environment in which OpenGL commands execute.</p>
+<p>You must create and activate a context before calling OpenGL functions.</p>
+<h4>3.2 C++ implementation from the book</h4>
+<div class="tabs"><div class="bar"><button data-l="cpp">C++</button><button data-l="py">Python</button></div><div class="cpp"><pre tabindex="0"><code>int main(int argc, char** argv)
+{
+    glutInit(&amp;argc, argv);
+
+    glutInitDisplayMode(GLUT_RGBA);
+    glutInitWindowSize(512, 512);
+
+    glutInitContextVersion(4, 3);
+    glutInitContextProfile(GLUT_CORE_PROFILE);
+
+    glutCreateWindow(argv[0]);
+
+    if (glewInit()) {
+        cerr &lt;&lt; &quot;Unable to initialize GLEW&quot; &lt;&lt; endl;
+        exit(EXIT_FAILURE);
+    }
+
+    init();
+
+    glutDisplayFunc(display);
+
+    glutMainLoop();
+}</code></pre></div><div class="py"><pre tabindex="0"><code>def main():
+    glutInit(sys.argv)
+
+    glutInitDisplayMode(GLUT_RGBA)
+    glutInitWindowSize(512, 512)
+
+    glutInitContextVersion(4, 3)
+    glutInitContextProfile(GLUT_CORE_PROFILE)
+
+    glutCreateWindow(sys.argv[0].encode())
+
+    # PyOpenGL needs no glewInit()
+    init()
+
+    glutDisplayFunc(display)
+
+    glutMainLoop()</code></pre></div></div>
+
+<h4>3.3 Explanation of each function</h4>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Function</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>glutInit()</code></td>
+<td>Initializes GLUT.</td>
+</tr>
+<tr>
+<td><code>glutInitDisplayMode()</code></td>
+<td>Configures the window's display mode.</td>
+</tr>
+<tr>
+<td><code>glutInitWindowSize()</code></td>
+<td>Sets window dimensions.</td>
+</tr>
+<tr>
+<td><code>glutInitContextVersion()</code></td>
+<td>Requests OpenGL 4.3.</td>
+</tr>
+<tr>
+<td><code>glutInitContextProfile()</code></td>
+<td>Requests the core profile.</td>
+</tr>
+<tr>
+<td><code>glutCreateWindow()</code></td>
+<td>Creates the window and its OpenGL context.</td>
+</tr>
+<tr>
+<td><code>glewInit()</code></td>
+<td>Initializes GLEW to access OpenGL functions.</td>
+</tr>
+<tr>
+<td><code>init()</code></td>
+<td>Prepares rendering resources.</td>
+</tr>
+<tr>
+<td><code>glutDisplayFunc()</code></td>
+<td>Registers the display callback.</td>
+</tr>
+<tr>
+<td><code>glutMainLoop()</code></td>
+<td>Enters the application event loop.</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Some important terminology:</strong></p>
+<ul>
+<li><strong>GLUT:</strong> A toolkit that helps create windows and process input.</li>
+<li><strong>GLEW:</strong> OpenGL Extension Wrangler Library; helps access OpenGL functions.</li>
+<li><strong>Core profile:</strong> A version of OpenGL that provides the modern core functionality rather than the older deprecated features.</li>
+<li><strong>Callback:</strong> A function that a library calls when a particular event occurs.</li>
+<li><strong>Event loop:</strong> A loop that processes events such as window updates and user input.</li>
+</ul>
+<h4>3.4 What happens inside the event loop?</h4>
+<p>When the window needs to be drawn or redrawn, GLUT calls the function registered through:</p>
+<div class="tabs"><div class="bar"><button data-l="cpp">C++</button><button data-l="py">Python</button></div><div class="cpp"><pre tabindex="0"><code>glutDisplayFunc(display);</code></pre></div><div class="py"><pre tabindex="0"><code>glutDisplayFunc(display)</code></pre></div></div>
+
+<p>The application enters the event loop through:</p>
+<div class="tabs"><div class="bar"><button data-l="cpp">C++</button><button data-l="py">Python</button></div><div class="cpp"><pre tabindex="0"><code>glutMainLoop();</code></pre></div><div class="py"><pre tabindex="0"><code>glutMainLoop()</code></pre></div></div>
+
+<p>This loop continues processing window and input events. The <code>display()</code> function is called when the window needs updating.</p>
+<hr />
+<h3>4. OpenGL initialization - <code>init()</code></h3>
+<p>This is the most important setup section.</p>
+<p>Before drawing, we need to prepare:</p>
+<ol>
+<li>A Vertex Array Object (VAO).</li>
+<li>Vertex data.</li>
+<li>A Vertex Buffer Object (VBO).</li>
+<li>Vertex and fragment shaders.</li>
+<li>Connections between vertex data and the vertex shader.</li>
+</ol>
+<h4>4.1 What is a VAO?</h4>
+<p>A <strong>Vertex Array Object (VAO)</strong> stores the configuration of vertex attributes and the associated vertex-buffer references.</p>
+<p>Imagine you have a collection of vertex data. The VAO remembers how OpenGL should interpret that data.</p>
+<h4>4.2 Creating and binding a VAO</h4>
+<div class="tabs"><div class="bar"><button data-l="cpp">C++</button><button data-l="py">Python</button></div><div class="cpp"><pre tabindex="0"><code>glGenVertexArrays(1, &amp;VAO);
+glBindVertexArray(VAO);</code></pre></div><div class="py"><pre tabindex="0"><code>VAO = glGenVertexArrays(1)
+glBindVertexArray(VAO)</code></pre></div></div>
+
+<ul>
+<li><code>glGenVertexArrays()</code> generates a VAO name.</li>
+<li><code>glBindVertexArray()</code> makes that VAO active.</li>
+</ul>
+<p><strong>Binding</strong> means selecting an OpenGL object so that subsequent relevant commands operate on it.</p>
+<h4>4.3 What is a VBO?</h4>
+<p>A <strong>Vertex Buffer Object (VBO)</strong> is a memory buffer managed by OpenGL that stores vertex data.</p>
+<p>Instead of repeatedly sending vertex data from ordinary application memory, we upload it into a buffer object.</p>
+<h4>4.4 Creating and uploading vertex data</h4>
+<div class="tabs"><div class="bar"><button data-l="cpp">C++</button><button data-l="py">Python</button></div><div class="cpp"><pre tabindex="0"><code>float vertices[] = {
+    -0.90f, -0.90f,
+     0.85f, -0.90f,
+    -0.90f,  0.85f,
+
+     0.90f, -0.85f,
+     0.90f,  0.90f,
+    -0.85f,  0.90f
+};
+
+glGenBuffers(1, &amp;VBO);
+
+glBindBuffer(GL_ARRAY_BUFFER, VBO);
+
+glBufferData(
+    GL_ARRAY_BUFFER,
+    sizeof(vertices),
+    vertices,
+    GL_STATIC_DRAW
+);</code></pre></div><div class="py"><pre tabindex="0"><code>vertices = np.array([
+    -0.90, -0.90,
+     0.85, -0.90,
+    -0.90,  0.85,
+
+     0.90, -0.85,
+     0.90,  0.90,
+    -0.85,  0.90
+], dtype=np.float32)
+
+VBO = glGenBuffers(1)
+
+glBindBuffer(GL_ARRAY_BUFFER, VBO)
+
+glBufferData(
+    GL_ARRAY_BUFFER,
+    vertices.nbytes,
+    vertices,
+    GL_STATIC_DRAW
+)</code></pre></div></div>
+
+<p>Understand the commands:</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Command</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>glGenBuffers()</code></td>
+<td>Generates a buffer object name.</td>
+</tr>
+<tr>
+<td><code>glBindBuffer()</code></td>
+<td>Binds the buffer to a target.</td>
+</tr>
+<tr>
+<td><code>GL_ARRAY_BUFFER</code></td>
+<td>Target used for vertex attribute data.</td>
+</tr>
+<tr>
+<td><code>glBufferData()</code></td>
+<td>Allocates buffer storage and uploads data.</td>
+</tr>
+<tr>
+<td><code>sizeof(vertices)</code></td>
+<td>Number of bytes occupied by the vertex array.</td>
+</tr>
+<tr>
+<td><code>GL_STATIC_DRAW</code></td>
+<td>Hint that data is specified once and used for drawing.</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Why use <code>GL_STATIC_DRAW</code>?</strong></p>
+<p>Because our triangle positions do not change during the program's execution.</p>
+<p>If vertex data were frequently updated, another usage hint might be more appropriate.</p>
+<h4>4.5 Difference between VAO and VBO</h4>
+<p><strong>VAO - Vertex Array Object</strong></p>
+<p>Remembers how vertex attributes are configured.</p>
+<p><strong>VBO - Vertex Buffer Object</strong></p>
+<p>Holds the actual vertex data in GPU-managed buffer storage.</p>
+<p>A useful analogy:</p>
+<ul>
+<li>VAO = instructions describing how to read the data.</li>
+<li>VBO = the actual data.</li>
+</ul>
+<hr />
+<h3>5. Understanding shaders</h3>
+<p>A shader is a small program executed by the GPU at a particular stage of the rendering pipeline.</p>
+<p>The example uses two shaders:</p>
+<ul>
+<li>Vertex shader.</li>
+<li>Fragment shader.</li>
+</ul>
+<h4>5.1 Vertex shader</h4>
+<p>The vertex shader processes each vertex.</p>
+<p>For our example, it simply takes the input position and passes it to the next stage.</p>
+<p><strong>GLSL - <code>triangles.vert</code></strong></p>
+<p class="lang">GLSL (same for C++ and Python)</p><pre tabindex="0"><code>#version 430 core
+
+layout(location = 0) in vec4 vPosition;
+
+void main()
+{
+    gl_Position = vPosition;
+}</code></pre>
+
+<p>Explanation:</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Code</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>#version 430 core</code></td>
+<td>Specifies GLSL version and profile.</td>
+</tr>
+<tr>
+<td><code>layout(location = 0)</code></td>
+<td>Assigns input attribute location 0.</td>
+</tr>
+<tr>
+<td><code>in</code></td>
+<td>Declares input data.</td>
+</tr>
+<tr>
+<td><code>vec4</code></td>
+<td>Four-component floating-point vector.</td>
+</tr>
+<tr>
+<td><code>vPosition</code></td>
+<td>Input vertex position.</td>
+</tr>
+<tr>
+<td><code>gl_Position</code></td>
+<td>Built-in output position of the vertex shader.</td>
+</tr>
+</tbody>
+</table></div>
+<p>Our CPU vertex data contains only two values per vertex: x and y.</p>
+<p>However, the shader uses <code>vec4</code>. OpenGL fills the missing components with the default values:</p>
+<div class="math">(x, y, 0, 1)</div>
+<h4>5.2 Fragment shader</h4>
+<p>The fragment shader determines the color of fragments generated during rasterization.</p>
+<p><strong>GLSL - <code>triangles.frag</code></strong></p>
+<p class="lang">GLSL (same for C++ and Python)</p><pre tabindex="0"><code>#version 430 core
+
+out vec4 fColor;
+
+void main()
+{
+    fColor = vec4(0.0, 0.0, 1.0, 1.0);
+}</code></pre>
+
+<p>The four values represent RGBA:</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Component</th>
+<th>Value</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Red</td>
+<td>0.0</td>
+<td>No red</td>
+</tr>
+<tr>
+<td>Green</td>
+<td>0.0</td>
+<td>No green</td>
+</tr>
+<tr>
+<td>Blue</td>
+<td>1.0</td>
+<td>Full blue</td>
+</tr>
+<tr>
+<td>Alpha</td>
+<td>1.0</td>
+<td>Fully opaque</td>
+</tr>
+</tbody>
+</table></div>
+<p>Therefore, the triangles appear blue.</p>
+<h4>5.3 How do the two shaders work together?</h4>
+<p><strong>Vertex data</strong></p>
+<p>Six sets of x and y coordinates</p>
+<p><strong>Vertex shader</strong></p>
+<p>Determines vertex positions.</p>
+<p><strong>Rasterization</strong></p>
+<p>Converts triangles into fragments.</p>
+<p><strong>Fragment shader</strong></p>
+<p>Assigns blue color to fragments.</p>
+<p><strong>Framebuffer</strong></p>
+<p>Stores the resulting image.</p>
+<p>Notice that the vertex shader works on vertices, whereas the fragment shader works on fragments.</p>
+<hr />
+<h3>6. Connecting vertex data to the shader</h3>
+<p>This is sometimes called <strong>shader plumbing</strong> in the book.</p>
+<p>We have uploaded vertex data to a VBO. We have also declared an input variable in the vertex shader.</p>
+<p>Now we must tell OpenGL how to connect them.</p>
+<div class="tabs"><div class="bar"><button data-l="cpp">C++</button><button data-l="py">Python</button></div><div class="cpp"><pre tabindex="0"><code>glVertexAttribPointer(
+    0,
+    2,
+    GL_FLOAT,
+    GL_FALSE,
+    0,
+    (void*)0
+);
+
+glEnableVertexAttribArray(0);</code></pre></div><div class="py"><pre tabindex="0"><code>glVertexAttribPointer(
+    0,
+    2,
+    GL_FLOAT,
+    GL_FALSE,
+    0,
+    None
+)
+
+glEnableVertexAttribArray(0)</code></pre></div></div>
+
+<p>Let's understand each argument.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Argument</th>
+<th>Value</th>
+<th>Explanation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>index</code></td>
+<td><code>0</code></td>
+<td>Shader attribute location.</td>
+</tr>
+<tr>
+<td><code>size</code></td>
+<td><code>2</code></td>
+<td>Two values per vertex: x and y.</td>
+</tr>
+<tr>
+<td><code>type</code></td>
+<td><code>GL_FLOAT</code></td>
+<td>Each value is a floating-point number.</td>
+</tr>
+<tr>
+<td><code>normalized</code></td>
+<td><code>GL_FALSE</code></td>
+<td>Do not normalize the values.</td>
+</tr>
+<tr>
+<td><code>stride</code></td>
+<td><code>0</code></td>
+<td>Vertex data is tightly packed.</td>
+</tr>
+<tr>
+<td><code>pointer</code></td>
+<td><code>(void*)0</code></td>
+<td>Data starts at byte offset zero.</td>
+</tr>
+</tbody>
+</table></div>
+<p>The shader declared:</p>
+<p class="lang">GLSL (same for C++ and Python)</p><pre tabindex="0"><code>layout(location = 0) in vec4 vPosition;</code></pre>
+
+<p>And the C++ code uses:</p>
+<div class="tabs"><div class="bar"><button data-l="cpp">C++</button><button data-l="py">Python</button></div><div class="cpp"><pre tabindex="0"><code>glVertexAttribPointer(0, ...);</code></pre></div><div class="py"><pre tabindex="0"><code>glVertexAttribPointer(0, ...)</code></pre></div></div>
+
+<p>Both use location <code>0</code>. This is how OpenGL knows which vertex data should be supplied to <code>vPosition</code>.</p>
+<p>Finally:</p>
+<div class="tabs"><div class="bar"><button data-l="cpp">C++</button><button data-l="py">Python</button></div><div class="cpp"><pre tabindex="0"><code>glEnableVertexAttribArray(0);</code></pre></div><div class="py"><pre tabindex="0"><code>glEnableVertexAttribArray(0)</code></pre></div></div>
+
+<p>enables the attribute array so that the vertex data is available to the shader.</p>
+<h3>7. Rendering - <code>display()</code></h3>
+<p>Once initialization is complete, the program is ready to draw.</p>
+<p>The book's rendering function is:</p>
+<div class="tabs"><div class="bar"><button data-l="cpp">C++</button><button data-l="py">Python</button></div><div class="cpp"><pre tabindex="0"><code>void display(void)
+{
+    glClear(GL_COLOR_BUFFER_BIT);
+
+    glBindVertexArray(VAOs[Triangles]);
+
+    glDrawArrays(GL_TRIANGLES, 0, NumVertices);
+
+    glFlush();
+}</code></pre></div><div class="py"><pre tabindex="0"><code>def display():
+    glClear(GL_COLOR_BUFFER_BIT)
+
+    glBindVertexArray(VAOs[Triangles])
+
+    glDrawArrays(GL_TRIANGLES, 0, NumVertices)
+
+    glFlush()</code></pre></div></div>
+
+<p>Let's understand the four commands.</p>
+<h4>7.1 <code>glClear()</code></h4>
+<div class="tabs"><div class="bar"><button data-l="cpp">C++</button><button data-l="py">Python</button></div><div class="cpp"><pre tabindex="0"><code>glClear(GL_COLOR_BUFFER_BIT);</code></pre></div><div class="py"><pre tabindex="0"><code>glClear(GL_COLOR_BUFFER_BIT)</code></pre></div></div>
+
+<p>Clears the color buffer before drawing.</p>
+<p>The book's default clear color is black. You can change it using:</p>
+<div class="tabs"><div class="bar"><button data-l="cpp">C++</button><button data-l="py">Python</button></div><div class="cpp"><pre tabindex="0"><code>glClearColor(0.0, 0.0, 0.0, 1.0);</code></pre></div><div class="py"><pre tabindex="0"><code>glClearColor(0.0, 0.0, 0.0, 1.0)</code></pre></div></div>
+
+<p>The four arguments represent red, green, blue and alpha.</p>
+<h4>7.2 <code>glBindVertexArray()</code></h4>
+<div class="tabs"><div class="bar"><button data-l="cpp">C++</button><button data-l="py">Python</button></div><div class="cpp"><pre tabindex="0"><code>glBindVertexArray(VAOs[Triangles]);</code></pre></div><div class="py"><pre tabindex="0"><code>glBindVertexArray(VAOs[Triangles])</code></pre></div></div>
+
+<p>Selects the VAO containing our vertex configuration.</p>
+<h4>7.3 <code>glDrawArrays()</code></h4>
+<div class="tabs"><div class="bar"><button data-l="cpp">C++</button><button data-l="py">Python</button></div><div class="cpp"><pre tabindex="0"><code>glDrawArrays(GL_TRIANGLES, 0, 6);</code></pre></div><div class="py"><pre tabindex="0"><code>glDrawArrays(GL_TRIANGLES, 0, 6)</code></pre></div></div>
+
+<p>This is the command that requests the actual drawing.</p>
+<p>Its arguments are:</p>
+<ul>
+<li><code>GL_TRIANGLES</code>: interpret every group of three vertices as a triangle.</li>
+<li><code>0</code>: start with the first vertex.</li>
+<li><code>6</code>: process six vertices.</li>
+</ul>
+<p>Therefore:</p>
+<div class="math">6 vertices ÷ 3 = 2 triangles</div>
+<h4>7.4 <code>glFlush()</code></h4>
+<div class="tabs"><div class="bar"><button data-l="cpp">C++</button><button data-l="py">Python</button></div><div class="cpp"><pre tabindex="0"><code>glFlush();</code></pre></div><div class="py"><pre tabindex="0"><code>glFlush()</code></pre></div></div>
+
+<p>Requests that previously issued OpenGL commands begin execution.</p>
+<p>It does not wait for all GPU operations to finish. The book distinguishes this from <code>glFinish()</code>, which waits for pending operations to complete. </p>
+<hr />
+<h3>8. Complete program in C++</h3>
+<p>Here is a compact modern implementation using GLFW and GLEW. It performs the same basic task as the book's example, but uses GLFW for window management.</p>
+<p><strong>Project files:</strong></p>
+<p class="lang">Project folder</p><pre tabindex="0"><code>TriangleProject/
+├── main.cpp
+├── triangles.vert
+└── triangles.frag</code></pre>
+
+<p><strong>main.cpp</strong></p>
+<div class="tabs"><div class="bar"><button data-l="cpp">C++</button><button data-l="py">Python</button></div><div class="cpp"><pre tabindex="0"><code>#include &lt;GL/glew.h&gt;
+#include &lt;GLFW/glfw3.h&gt;
+#include &lt;iostream&gt;
+
+const char* vertexShaderSource = R&quot;(
+#version 430 core
+layout(location = 0) in vec2 vPosition;
+
+void main()
+{
+    gl_Position = vec4(vPosition, 0.0, 1.0);
+}
+)&quot;;
+
+const char* fragmentShaderSource = R&quot;(
+#version 430 core
+out vec4 fColor;
+
+void main()
+{
+    fColor = vec4(0.0, 0.0, 1.0, 1.0);
+}
+)&quot;;
+
+GLuint compileShader(GLenum type, const char* source)
+{
+    GLuint shader = glCreateShader(type);
+    glShaderSource(shader, 1, &amp;source, nullptr);
+    glCompileShader(shader);
+
+    GLint success;
+    glGetShaderiv(shader, GL_COMPILE_STATUS, &amp;success);
+
+    if (!success) {
+        char log[512];
+        glGetShaderInfoLog(shader, 512, nullptr, log);
+        std::cerr &lt;&lt; log &lt;&lt; &#x27;\n&#x27;;
+    }
+
+    return shader;
+}
+
+int main()
+{
+    if (!glfwInit()) return -1;
+
+    glfwWindowHint(GLFW_CONTEXT_VERSION_MAJOR, 4);
+    glfwWindowHint(GLFW_CONTEXT_VERSION_MINOR, 3);
+    glfwWindowHint(GLFW_OPENGL_PROFILE,
+                   GLFW_OPENGL_CORE_PROFILE);
+
+    GLFWwindow* window =
+        glfwCreateWindow(512, 512, &quot;Two Triangles&quot;, nullptr, nullptr);
+
+    if (!window) {
+        glfwTerminate();
+        return -1;
+    }
+
+    glfwMakeContextCurrent(window);
+
+    if (glewInit() != GLEW_OK) {
+        glfwTerminate();
+        return -1;
+    }
+
+    float vertices[] = {
+        -0.90f, -0.90f,
+         0.85f, -0.90f,
+        -0.90f,  0.85f,
+
+         0.90f, -0.85f,
+         0.90f,  0.90f,
+        -0.85f,  0.90f
+    };
+
+    GLuint VAO, VBO;
+
+    glGenVertexArrays(1, &amp;VAO);
+    glBindVertexArray(VAO);
+
+    glGenBuffers(1, &amp;VBO);
+    glBindBuffer(GL_ARRAY_BUFFER, VBO);
+
+    glBufferData(GL_ARRAY_BUFFER, sizeof(vertices),
+                 vertices, GL_STATIC_DRAW);
+
+    glVertexAttribPointer(0, 2, GL_FLOAT,
+                          GL_FALSE, 0, (void*)0);
+
+    glEnableVertexAttribArray(0);
+
+    GLuint vs = compileShader(GL_VERTEX_SHADER,
+                              vertexShaderSource);
+    GLuint fs = compileShader(GL_FRAGMENT_SHADER,
+                              fragmentShaderSource);
+
+    GLuint program = glCreateProgram();
+    glAttachShader(program, vs);
+    glAttachShader(program, fs);
+    glLinkProgram(program);
+
+    glDeleteShader(vs);
+    glDeleteShader(fs);
+
+    glUseProgram(program);
+
+    while (!glfwWindowShouldClose(window)) {
+        glClearColor(0, 0, 0, 1);
+        glClear(GL_COLOR_BUFFER_BIT);
+
+        glBindVertexArray(VAO);
+        glDrawArrays(GL_TRIANGLES, 0, 6);
+
+        glfwSwapBuffers(window);
+        glfwPollEvents();
+    }
+
+    glDeleteProgram(program);
+    glDeleteBuffers(1, &amp;VBO);
+    glDeleteVertexArrays(1, &amp;VAO);
+
+    glfwTerminate();
+    return 0;
+}</code></pre></div><div class="py"><pre tabindex="0"><code>import glfw
+import numpy as np
+
+from OpenGL.GL import *
+from OpenGL.GL.shaders import compileProgram, compileShader
+
+vertex_shader = &quot;&quot;&quot;
+#version 430 core
+
+layout(location = 0) in vec2 vPosition;
+
+void main()
+{
+    gl_Position = vec4(vPosition, 0.0, 1.0);
+}
+&quot;&quot;&quot;
+
+fragment_shader = &quot;&quot;&quot;
+#version 430 core
+
+out vec4 fColor;
+
+void main()
+{
+    fColor = vec4(0.0, 0.0, 1.0, 1.0);
+}
+&quot;&quot;&quot;
+
+def main():
+
+    if not glfw.init():
+        return
+
+    glfw.window_hint(glfw.CONTEXT_VERSION_MAJOR, 4)
+    glfw.window_hint(glfw.CONTEXT_VERSION_MINOR, 3)
+    glfw.window_hint(
+        glfw.OPENGL_PROFILE,
+        glfw.OPENGL_CORE_PROFILE
+    )
+
+    window = glfw.create_window(
+        512, 512, &quot;Two Triangles&quot;, None, None
+    )
+
+    if not window:
+        glfw.terminate()
+        return
+
+    glfw.make_context_current(window)
+
+    vertices = np.array([
+        -0.90, -0.90,
+         0.85, -0.90,
+        -0.90,  0.85,
+
+         0.90, -0.85,
+         0.90,  0.90,
+        -0.85,  0.90
+    ], dtype=np.float32)
+
+    VAO = glGenVertexArrays(1)
+    VBO = glGenBuffers(1)
+
+    glBindVertexArray(VAO)
+
+    glBindBuffer(GL_ARRAY_BUFFER, VBO)
+
+    glBufferData(
+        GL_ARRAY_BUFFER,
+        vertices.nbytes,
+        vertices,
+        GL_STATIC_DRAW
+    )
+
+    glVertexAttribPointer(
+        0, 2, GL_FLOAT, GL_FALSE, 0, None
+    )
+
+    glEnableVertexAttribArray(0)
+
+    program = compileProgram(
+        compileShader(vertex_shader, GL_VERTEX_SHADER),
+        compileShader(fragment_shader, GL_FRAGMENT_SHADER)
+    )
+
+    glUseProgram(program)
+
+    while not glfw.window_should_close(window):
+
+        glClearColor(0, 0, 0, 1)
+        glClear(GL_COLOR_BUFFER_BIT)
+
+        glBindVertexArray(VAO)
+        glDrawArrays(GL_TRIANGLES, 0, 6)
+
+        glfw.swap_buffers(window)
+        glfw.poll_events()
+
+    glDeleteProgram(program)
+    glDeleteBuffers(1, [VBO])
+    glDeleteVertexArrays(1, [VAO])
+
+    glfw.terminate()
+
+if __name__ == &quot;__main__&quot;:
+    main()</code></pre></div></div>
+
+<p><strong>What differs from the book?</strong></p>
+<ul>
+<li>The book uses GLUT; this version uses GLFW.</li>
+<li>The book uses a helper called <code>LoadShaders()</code>; this version includes shader compilation directly.</li>
+<li>The book uses <code>glFlush()</code>; this version uses <code>glfwSwapBuffers()</code> to present the rendered back buffer.</li>
+<li>The vertex and fragment shader logic is essentially the same.</li>
+</ul>
+<hr />
+<h3>9. Complete equivalent program in Python</h3>
+<p>For Python, we'll use:</p>
+<ul>
+<li><strong>PyOpenGL:</strong> OpenGL function access.</li>
+<li><strong>GLFW:</strong> Window creation and event handling.</li>
+<li><strong>NumPy:</strong> Vertex data storage.</li>
+</ul>
+<p>Install the packages:</p>
+<p class="lang">Terminal</p><pre tabindex="0"><code>pip install PyOpenGL PyOpenGL_accelerate glfw numpy</code></pre>
+
+<p><strong>main.py</strong></p>
+<div class="tabs"><div class="bar"><button data-l="cpp">C++</button><button data-l="py">Python</button></div><div class="cpp"><pre tabindex="0"><code>#include &lt;GL/glew.h&gt;
+#include &lt;GLFW/glfw3.h&gt;
+#include &lt;iostream&gt;
+
+const char* vertexShaderSource = R&quot;(
+#version 430 core
+layout(location = 0) in vec2 vPosition;
+
+void main()
+{
+    gl_Position = vec4(vPosition, 0.0, 1.0);
+}
+)&quot;;
+
+const char* fragmentShaderSource = R&quot;(
+#version 430 core
+out vec4 fColor;
+
+void main()
+{
+    fColor = vec4(0.0, 0.0, 1.0, 1.0);
+}
+)&quot;;
+
+GLuint compileShader(GLenum type, const char* source)
+{
+    GLuint shader = glCreateShader(type);
+    glShaderSource(shader, 1, &amp;source, nullptr);
+    glCompileShader(shader);
+
+    GLint success;
+    glGetShaderiv(shader, GL_COMPILE_STATUS, &amp;success);
+
+    if (!success) {
+        char log[512];
+        glGetShaderInfoLog(shader, 512, nullptr, log);
+        std::cerr &lt;&lt; log &lt;&lt; &#x27;\n&#x27;;
+    }
+
+    return shader;
+}
+
+int main()
+{
+    if (!glfwInit()) return -1;
+
+    glfwWindowHint(GLFW_CONTEXT_VERSION_MAJOR, 4);
+    glfwWindowHint(GLFW_CONTEXT_VERSION_MINOR, 3);
+    glfwWindowHint(GLFW_OPENGL_PROFILE,
+                   GLFW_OPENGL_CORE_PROFILE);
+
+    GLFWwindow* window =
+        glfwCreateWindow(512, 512, &quot;Two Triangles&quot;, nullptr, nullptr);
+
+    if (!window) {
+        glfwTerminate();
+        return -1;
+    }
+
+    glfwMakeContextCurrent(window);
+
+    if (glewInit() != GLEW_OK) {
+        glfwTerminate();
+        return -1;
+    }
+
+    float vertices[] = {
+        -0.90f, -0.90f,
+         0.85f, -0.90f,
+        -0.90f,  0.85f,
+
+         0.90f, -0.85f,
+         0.90f,  0.90f,
+        -0.85f,  0.90f
+    };
+
+    GLuint VAO, VBO;
+
+    glGenVertexArrays(1, &amp;VAO);
+    glBindVertexArray(VAO);
+
+    glGenBuffers(1, &amp;VBO);
+    glBindBuffer(GL_ARRAY_BUFFER, VBO);
+
+    glBufferData(GL_ARRAY_BUFFER, sizeof(vertices),
+                 vertices, GL_STATIC_DRAW);
+
+    glVertexAttribPointer(0, 2, GL_FLOAT,
+                          GL_FALSE, 0, (void*)0);
+
+    glEnableVertexAttribArray(0);
+
+    GLuint vs = compileShader(GL_VERTEX_SHADER,
+                              vertexShaderSource);
+    GLuint fs = compileShader(GL_FRAGMENT_SHADER,
+                              fragmentShaderSource);
+
+    GLuint program = glCreateProgram();
+    glAttachShader(program, vs);
+    glAttachShader(program, fs);
+    glLinkProgram(program);
+
+    glDeleteShader(vs);
+    glDeleteShader(fs);
+
+    glUseProgram(program);
+
+    while (!glfwWindowShouldClose(window)) {
+        glClearColor(0, 0, 0, 1);
+        glClear(GL_COLOR_BUFFER_BIT);
+
+        glBindVertexArray(VAO);
+        glDrawArrays(GL_TRIANGLES, 0, 6);
+
+        glfwSwapBuffers(window);
+        glfwPollEvents();
+    }
+
+    glDeleteProgram(program);
+    glDeleteBuffers(1, &amp;VBO);
+    glDeleteVertexArrays(1, &amp;VAO);
+
+    glfwTerminate();
+    return 0;
+}</code></pre></div><div class="py"><pre tabindex="0"><code>import glfw
+import numpy as np
+
+from OpenGL.GL import *
+from OpenGL.GL.shaders import compileProgram, compileShader
+
+vertex_shader = &quot;&quot;&quot;
+#version 430 core
+
+layout(location = 0) in vec2 vPosition;
+
+void main()
+{
+    gl_Position = vec4(vPosition, 0.0, 1.0);
+}
+&quot;&quot;&quot;
+
+fragment_shader = &quot;&quot;&quot;
+#version 430 core
+
+out vec4 fColor;
+
+void main()
+{
+    fColor = vec4(0.0, 0.0, 1.0, 1.0);
+}
+&quot;&quot;&quot;
+
+def main():
+
+    if not glfw.init():
+        return
+
+    glfw.window_hint(glfw.CONTEXT_VERSION_MAJOR, 4)
+    glfw.window_hint(glfw.CONTEXT_VERSION_MINOR, 3)
+    glfw.window_hint(
+        glfw.OPENGL_PROFILE,
+        glfw.OPENGL_CORE_PROFILE
+    )
+
+    window = glfw.create_window(
+        512, 512, &quot;Two Triangles&quot;, None, None
+    )
+
+    if not window:
+        glfw.terminate()
+        return
+
+    glfw.make_context_current(window)
+
+    vertices = np.array([
+        -0.90, -0.90,
+         0.85, -0.90,
+        -0.90,  0.85,
+
+         0.90, -0.85,
+         0.90,  0.90,
+        -0.85,  0.90
+    ], dtype=np.float32)
+
+    VAO = glGenVertexArrays(1)
+    VBO = glGenBuffers(1)
+
+    glBindVertexArray(VAO)
+
+    glBindBuffer(GL_ARRAY_BUFFER, VBO)
+
+    glBufferData(
+        GL_ARRAY_BUFFER,
+        vertices.nbytes,
+        vertices,
+        GL_STATIC_DRAW
+    )
+
+    glVertexAttribPointer(
+        0, 2, GL_FLOAT, GL_FALSE, 0, None
+    )
+
+    glEnableVertexAttribArray(0)
+
+    program = compileProgram(
+        compileShader(vertex_shader, GL_VERTEX_SHADER),
+        compileShader(fragment_shader, GL_FRAGMENT_SHADER)
+    )
+
+    glUseProgram(program)
+
+    while not glfw.window_should_close(window):
+
+        glClearColor(0, 0, 0, 1)
+        glClear(GL_COLOR_BUFFER_BIT)
+
+        glBindVertexArray(VAO)
+        glDrawArrays(GL_TRIANGLES, 0, 6)
+
+        glfw.swap_buffers(window)
+        glfw.poll_events()
+
+    glDeleteProgram(program)
+    glDeleteBuffers(1, [VBO])
+    glDeleteVertexArrays(1, [VAO])
+
+    glfw.terminate()
+
+if __name__ == &quot;__main__&quot;:
+    main()</code></pre></div></div>
+
+<h4>9.1 C++ versus Python</h4>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Operation</th>
+<th>C++</th>
+<th>Python</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Create window</td>
+<td><code>glfwCreateWindow()</code></td>
+<td><code>glfw.create_window()</code></td>
+</tr>
+<tr>
+<td>Create VAO</td>
+<td><code>glGenVertexArrays()</code></td>
+<td><code>glGenVertexArrays()</code></td>
+</tr>
+<tr>
+<td>Create VBO</td>
+<td><code>glGenBuffers()</code></td>
+<td><code>glGenBuffers()</code></td>
+</tr>
+<tr>
+<td>Upload data</td>
+<td><code>glBufferData()</code></td>
+<td><code>glBufferData()</code></td>
+</tr>
+<tr>
+<td>Configure attributes</td>
+<td><code>glVertexAttribPointer()</code></td>
+<td><code>glVertexAttribPointer()</code></td>
+</tr>
+<tr>
+<td>Compile shaders</td>
+<td>OpenGL shader functions</td>
+<td><code>compileShader()</code></td>
+</tr>
+<tr>
+<td>Draw</td>
+<td><code>glDrawArrays()</code></td>
+<td><code>glDrawArrays()</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>The key point is that <strong>OpenGL itself is the same</strong>. Python and C++ simply provide different ways of calling its functions.</p>
+<hr />
+<h3>10. Important additional concepts from Section 1.8</h3>
+<h4>10.1 OpenGL state</h4>
+<p>OpenGL remembers many settings inside its context. These are called <strong>state variables</strong>.</p>
+<p>For example:</p>
+<div class="tabs"><div class="bar"><button data-l="cpp">C++</button><button data-l="py">Python</button></div><div class="cpp"><pre tabindex="0"><code>glClearColor(1, 1, 1, 1);</code></pre></div><div class="py"><pre tabindex="0"><code>glClearColor(1, 1, 1, 1)</code></pre></div></div>
+
+<p>sets the clear color to white.</p>
+<p>You don't need to repeat this command every time you clear the screen. The value remains active until you change it.</p>
+<h4>10.2 <code>glEnable()</code> and <code>glDisable()</code></h4>
+<p>These functions turn OpenGL capabilities on and off.</p>
+<div class="tabs"><div class="bar"><button data-l="cpp">C++</button><button data-l="py">Python</button></div><div class="cpp"><pre tabindex="0"><code>glEnable(GL_DEPTH_TEST);
+glDisable(GL_DEPTH_TEST);</code></pre></div><div class="py"><pre tabindex="0"><code>glEnable(GL_DEPTH_TEST)
+glDisable(GL_DEPTH_TEST)</code></pre></div></div>
+
+<p>For example, depth testing helps OpenGL determine which 3D surfaces should be visible when objects overlap.</p>
+<h4>10.3 Different drawing primitives</h4>
+<p>The book also suggests experimenting with different drawing modes:</p>
+<div class="tabs"><div class="bar"><button data-l="cpp">C++</button><button data-l="py">Python</button></div><div class="cpp"><pre tabindex="0"><code>glDrawArrays(GL_POINTS, 0, 6);
+glDrawArrays(GL_LINES, 0, 6);
+glDrawArrays(GL_TRIANGLES, 0, 6);</code></pre></div><div class="py"><pre tabindex="0"><code>glDrawArrays(GL_POINTS, 0, 6)
+glDrawArrays(GL_LINES, 0, 6)
+glDrawArrays(GL_TRIANGLES, 0, 6)</code></pre></div></div>
+
+<ul>
+<li><code>GL_POINTS</code>: draws individual points.</li>
+<li><code>GL_LINES</code>: uses pairs of vertices to form lines.</li>
+<li><code>GL_TRIANGLES</code>: uses groups of three vertices to form triangles.</li>
+</ul>
+<h4>10.4 <code>glFlush()</code> versus <code>glFinish()</code></h4>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Function</th>
+<th>Behaviour</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>glFlush()</code></td>
+<td>Requests that queued commands begin execution.</td>
+</tr>
+<tr>
+<td><code>glFinish()</code></td>
+<td>Waits until all previously issued commands complete.</td>
+</tr>
+</tbody>
+</table></div>
+<p><code>glFinish()</code> is useful for certain debugging and timing situations, but can reduce performance if used unnecessarily.</p>
+<hr />
+<h3>11. Illustrations and interactive simulations for your study blog</h3>
+<p>I recommend adding these visual elements to make this section easier to understand:</p>
+<div class="ph" data-img="images/photo-34.jpg"><b>Photo goes here</b><span>1. VAO and VBO relationship</span><small>images/photo-34.jpg</small></div>
+
+<p><strong>1. VAO and VBO relationship</strong></p>
+<p>Show how vertex data is stored in a VBO and how the VAO remembers its attribute configuration.</p>
+<hr />
+<div class="ph" data-img="images/photo-35.jpg"><b>Photo goes here</b><span>2. Shader execution pipeline</span><small>images/photo-35.jpg</small></div>
+
+<p><strong>2. Shader execution pipeline</strong></p>
+<p>Animate vertices entering the vertex shader, triangles being rasterized, and fragments receiving blue color.</p>
+<hr />
+<div class="ph" data-img="images/photo-36.jpg"><b>Photo goes here</b><span>3. Vertex coordinate visualization</span><small>images/photo-36.jpg</small></div>
+
+<p><strong>3. Vertex coordinate visualization</strong></p>
+<p>Display the six vertices on a coordinate plane and show how changing their coordinates changes the triangles.</p>
+<h4>Recommended interactive simulation</h4>
+<p>Build a <strong>Two-Triangle Rendering Laboratory</strong> with these controls:</p>
+<ul>
+<li>Change the six vertex coordinates.</li>
+<li>Change the fragment shader color.</li>
+<li>Switch between <code>GL_POINTS</code>, <code>GL_LINES</code> and <code>GL_TRIANGLES</code>.</li>
+<li>Toggle VAO and VBO explanations.</li>
+<li>Display the number of vertices and triangles.</li>
+<li>Show the rendering pipeline step by step.</li>
+</ul>
+<h3>12. Practical projects</h3>
+<p>After completing this section, try these three projects:</p>
+<ol>
+<li><strong>Triangle Drawing Laboratory:</strong> Draw triangles, squares, rectangles and polygons using vertex data.</li>
+<li><strong>Interactive Color Laboratory:</strong> Change fragment shader colors using RGB sliders.</li>
+<li><strong>Vertex Manipulation Laboratory:</strong> Move individual vertices using keyboard controls and observe how the geometry changes.</li>
+</ol>
+<p>You now understand how a basic OpenGL application creates a window, prepares GPU data, configures shaders, connects vertex attributes and renders geometry.</p>
+<hr />
+<h2>1.9 Interactive explorers</h2>
+<p>Use these visual tools to explore the ideas from this chapter.</p>
+<div class="ph" data-img="images/photo-37.jpg"><b>Photo goes here</b><span>1. 2D vs 3D explorer</span><small>images/photo-37.jpg</small></div>
+
+<p><strong>1. 2D vs 3D explorer</strong></p>
+<p>Allow the visitor to switch between 2D and 3D coordinate systems and move points using sliders.</p>
+<hr />
+<div class="ph" data-img="images/photo-38.jpg"><b>Photo goes here</b><span>2. CPU-GPU communication simulation</span><small>images/photo-38.jpg</small></div>
+
+<p><strong>2. CPU-GPU communication simulation</strong></p>
+<p>Visualize the transfer of vertex information from application memory to GPU buffers.</p>
+<hr />
+<div class="ph" data-img="images/photo-39.jpg"><b>Photo goes here</b><span>3. Rendering pipeline explorer</span><small>images/photo-39.jpg</small></div>
+
+<p><strong>3. Rendering pipeline explorer</strong></p>
+<p>Show how a triangle passes through the complete pipeline, highlighting each processing stage.</p>
+<hr />
+<div class="ph" data-img="images/photo-40.jpg"><b>Photo goes here</b><span>4. Rasterization simulator</span><small>images/photo-40.jpg</small></div>
+
+<p><strong>4. Rasterization simulator</strong></p>
+<p>Convert a triangle into fragments on a pixel grid.</p>
+<hr />
+<div class="ph" data-img="images/photo-41.jpg"><b>Photo goes here</b><span>5. Vertex color interpolation simulator</span><small>images/photo-41.jpg</small></div>
+
+<p><strong>5. Vertex color interpolation simulator</strong></p>
+<p>Change the three vertex colors and see how fragment colors are produced.</p>
+<h2>1.10 Chapter 1 - Practical projects</h2>
+<p>Now let's turn the theory into actual applications.</p>
+<p>These are projects worth building and including in your portfolio.</p>
+<h3>Project 1: OpenGL Rendering Pipeline Visualizer</h3>
+<p><strong>Objective:</strong> Build an application that visually demonstrates how a triangle travels through the rendering pipeline.</p>
+<p>Features:</p>
+<ul>
+<li>Display triangle vertex data.</li>
+<li>Visualize GPU buffer transfer.</li>
+<li>Show vertex shader processing.</li>
+<li>Demonstrate clipping.</li>
+<li>Demonstrate rasterization.</li>
+<li>Show fragment shading.</li>
+<li>Display the final framebuffer.</li>
+</ul>
+<p><strong>Advanced feature:</strong> Allow the user to disable individual optional stages and observe the differences.</p>
+<h3>Project 2: Interactive 3D Geometry Laboratory</h3>
+<p><strong>Objective:</strong> Build an application where users can create and manipulate basic geometric objects.</p>
+<p>Features:</p>
+<ul>
+<li>Draw points, lines and triangles.</li>
+<li>Create cubes, spheres and pyramids.</li>
+<li>Switch between wireframe and solid rendering.</li>
+<li>Rotate objects.</li>
+<li>Change object positions.</li>
+<li>Zoom in and out.</li>
+<li>Display vertex and triangle counts.</li>
+</ul>
+<p><strong>Advanced feature:</strong> Display the object's vertex coordinates and update them interactively.</p>
+<h3>Project 3: GPU Rasterization and Color Explorer</h3>
+<p><strong>Objective:</strong> Demonstrate how geometric shapes become colored pixels.</p>
+<p>Features:</p>
+<ul>
+<li>Draw triangles.</li>
+<li>Change vertex colors.</li>
+<li>Visualize fragments.</li>
+<li>Experiment with different triangle sizes.</li>
+<li>Display pixel coverage.</li>
+<li>Compare smooth color interpolation with flat colors.</li>
+</ul>
+<p><strong>Advanced feature:</strong> Implement a simplified CPU-side triangle rasterizer and compare its output with GPU rendering.</p>
+<hr />
+<h2>Chapter 1 - What you should remember</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Concept</th>
+<th>What it means</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Computer graphics</td>
+<td>Creating and manipulating visual information</td>
+</tr>
+<tr>
+<td>OpenGL</td>
+<td>API for graphics operations</td>
+</tr>
+<tr>
+<td>GPU</td>
+<td>Processor designed for graphics and parallel workloads</td>
+</tr>
+<tr>
+<td>Vertex</td>
+<td>A point describing geometry</td>
+</tr>
+<tr>
+<td>Buffer</td>
+<td>Storage for graphics data</td>
+</tr>
+<tr>
+<td>Shader</td>
+<td>Program executed on the GPU</td>
+</tr>
+<tr>
+<td>Primitive</td>
+<td>Point, line, triangle or other geometric unit</td>
+</tr>
+<tr>
+<td>Clipping</td>
+<td>Removing geometry outside the clipping region</td>
+</tr>
+<tr>
+<td>Rasterization</td>
+<td>Converting primitives into fragments</td>
+</tr>
+<tr>
+<td>Fragment</td>
+<td>Candidate contribution to a pixel</td>
+</tr>
+<tr>
+<td>Framebuffer</td>
+<td>Storage for the rendered image</td>
+</tr>
+<tr>
+<td>Rendering pipeline</td>
+<td>Sequence of operations that produces an image</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2>Next: Chapter 2 - Shader Fundamentals</h2>
+<p>In Chapter 2, we will go much deeper into one of the most important parts of modern OpenGL: <strong>Shaders and GLSL (OpenGL Shading Language).</strong></p>
+<p>We will cover:</p>
+<ul>
+<li>What shaders actually are and why GPUs need them.</li>
+<li>Programmable vs fixed-function graphics pipelines.</li>
+<li>Vertex shaders and fragment shaders in depth.</li>
+<li>GLSL data types, vectors and matrices.</li>
+<li>Variables, operators and functions.</li>
+<li><code>in</code>, <code>out</code> and <code>uniform</code> qualifiers.</li>
+<li>Shader compilation and linking.</li>
+<li>Uniform blocks and buffer blocks.</li>
+<li>Shader communication and interface blocks.</li>
+<li>Shader subroutines.</li>
+</ul>
+<p>We will also build interactive shader experiments and practical projects.</p>
+</main>
+<script src="../../assets/courses.js"></script>
+<script src="../../assets/kit.js"></script>
+<script src="sims.js"></script>
+<script src="tabs.js"></script>
+<script src="images.js"></script>
+</body>
+</html>
